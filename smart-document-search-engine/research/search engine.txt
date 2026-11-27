@@ -1,0 +1,502 @@
+------------------------------------------------------------
+INTRODUCTION TO SEARCH ENGINES
+
+A search engine is a software system that helps users find relevant information from a very large collection of data on the Internet.
+
+Example:
+Imagine a library containing millions of books.
+
+• Without assistance, you would need to check every shelf and every book.
+• This would take a very long time.
+• Instead, a librarian quickly finds the books related to your topic.
+
+A search engine acts like a digital librarian, helping users find websites, documents, images, videos, and other information from billions of web pages.
+
+Purpose:
+• Fast information retrieval
+• Organizing massive amounts of web data
+• Providing relevant search results
+• Improving user experience
+
+------------------------------------------------------------
+WHY SEARCH ENGINES ARE IMPORTANT
+
+The Internet contains billions of web pages and continues to grow every day.
+
+Without search engines:
+• Finding information would be difficult
+• Users would need to know exact website addresses
+• Searching manually would take a lot of time
+
+Search engines make information accessible within seconds.
+
+Example:
+
+Search Query:
+Python Programming Tutorials
+
+Result:
+1. Python Official Documentation
+2. GeeksforGeeks Python Tutorials
+3. W3Schools Python Guide
+
+Benefits:
+• Saves time
+• Provides relevant information
+• Supports research and learning
+• Makes the web usable
+
+------------------------------------------------------------
+WHAT IS A SEARCH QUERY?
+
+A query is the word, phrase, or question entered by a user into a search engine.
+
+Example:
+
+Search Query:
+Best laptops for programming
+
+Search Engine Goal:
+Retrieve webpages related to programming laptops.
+
+Properties:
+• Represents user intent
+• Can contain keywords or questions
+• Used to retrieve matching documents
+
+------------------------------------------------------------
+WHAT IS A SEARCH INDEX?
+
+A search index is a specially organized data structure used by a search engine to find information quickly.
+
+Library Example:
+
+Instead of searching every book, a librarian uses a catalog:
+
+Data Structures → Shelf A3
+Python → Shelf B2
+Machine Learning → Shelf C8
+
+Similarly, search engines maintain an index of webpages.
+
+Purpose:
+• Faster searching
+• Efficient retrieval
+• Reduced search time
+• Better scalability
+
+Without an index, the search engine would need to scan every webpage whenever a user searches.
+
+------------------------------------------------------------
+WHAT IS AN INVERTED INDEX?
+
+An inverted index is the most important data structure used in modern search engines.
+
+It maps:
+
+Word → Documents Containing That Word
+
+Example:
+
+Documents:
+
+Doc1: Python is easy
+Doc2: Python is powerful
+Doc3: Java is powerful
+
+Inverted Index:
+
+Python   → Doc1, Doc2
+Java     → Doc3
+easy     → Doc1
+powerful → Doc2, Doc3
+
+Advantages:
+• Extremely fast searching
+• No need to scan every document
+• Used by Google, Bing, Elasticsearch, and Lucene
+
+------------------------------------------------------------
+SEARCH ENGINE ARCHITECTURE
+
+A search engine consists of three major components:
+
+1. Web Crawler (Spider)
+2. Indexer
+3. Search Interface
+
+------------------------------------------------------------
+WEB CRAWLER (SPIDER)
+
+A web crawler is an automated program that visits webpages and collects information.
+
+Functions:
+• Visits websites
+• Downloads webpage content
+• Follows hyperlinks
+• Discovers new webpages
+
+Example:
+
+Website A
+   ↓
+Website B
+   ↓
+Website C
+
+The crawler follows links and gathers information from each page.
+
+------------------------------------------------------------
+INDEXER
+
+The indexer processes data collected by crawlers.
+
+Functions:
+• Extracts useful text
+• Removes unnecessary content
+• Creates indexes
+• Stores searchable information
+
+Example:
+
+Webpage:
+Learning Python Programming
+
+Indexed Keywords:
+• learning
+• python
+• programming
+
+------------------------------------------------------------
+SEARCH INTERFACE
+
+The search interface is what users interact with.
+
+Examples:
+• Google Search Bar
+• Bing Search Box
+• DuckDuckGo Search Bar
+
+Functions:
+• Accept user queries
+• Display search results
+• Show rankings
+• Support filtering and searching
+
+------------------------------------------------------------
+HOW A SEARCH ENGINE WORKS
+
+A search engine generally works in four stages:
+
+Crawling
+   ↓
+Indexing
+   ↓
+Query Processing
+   ↓
+Ranking
+
+------------------------------------------------------------
+STEP 1: CRAWLING
+
+Definition:
+The process of collecting information from webpages.
+
+Performed By:
+Web Crawlers (Spiders/Bots)
+
+Activities:
+• Visit webpages
+• Read webpage content
+• Follow hyperlinks
+• Discover new webpages
+
+Output:
+A collection of webpage data.
+
+------------------------------------------------------------
+STEP 2: INDEXING
+
+Definition:
+The process of organizing collected data into searchable structures.
+
+Activities:
+• Extract keywords
+• Analyze text
+• Create inverted indexes
+• Store document references
+
+Example:
+
+Page:
+Artificial Intelligence Applications
+
+Tokens:
+• artificial
+• intelligence
+• applications
+
+The tokens are stored in the search index.
+
+------------------------------------------------------------
+STEP 3: TOKENIZATION
+
+Definition:
+Tokenization is the process of breaking text into smaller units called tokens.
+
+Example:
+
+Text:
+Learning Python Programming
+
+Tokens:
+• Learning
+• Python
+• Programming
+
+Purpose:
+• Easier indexing
+• Faster searching
+• Better text analysis
+
+------------------------------------------------------------
+STEP 4: QUERY PROCESSING
+
+Definition:
+The process of understanding and handling the user's search request.
+
+Example Query:
+machine learning tutorials
+
+Activities:
+• Break query into tokens
+• Remove unnecessary symbols
+• Match query terms with the index
+• Retrieve candidate documents
+
+Output:
+A list of matching documents.
+
+------------------------------------------------------------
+STEP 5: RANKING
+
+Definition:
+The process of determining which results are most relevant.
+
+Ranking Factors:
+• Keyword relevance
+• Content quality
+• Authority of website
+• Popularity
+• User experience
+
+Output:
+The most relevant pages appear at the top of the Search Engine Results Page (SERP).
+
+------------------------------------------------------------
+SEARCH ENGINE INPUTS
+
+Most search engines require:
+• Webpages/Documents
+• Search Index
+• User Query
+• Ranking Algorithm
+
+Output:
+• Relevant webpages
+• Images
+• Videos
+• Documents
+• News articles
+
+------------------------------------------------------------
+SEARCH ENGINE SPAMMING
+
+Search engine spamming is the practice of manipulating search engine rankings so that webpages appear higher in results than they deserve.
+
+Purpose:
+• Gain visibility
+• Increase website traffic
+• Trick ranking algorithms
+
+Example:
+
+A webpage repeatedly writes:
+Best laptop
+Best laptop
+Best laptop
+Best laptop
+
+to falsely appear highly relevant.
+
+Problems Caused:
+• Poor search quality
+• Misleading results
+• Unfair rankings
+• Reduced user trust
+
+------------------------------------------------------------
+PAGERANK
+
+PageRank is a ranking algorithm that measures the importance of a webpage based on links pointing to it.
+
+Basic Idea:
+A webpage becomes important when other important pages link to it.
+
+Example:
+Page A → Page B
+Page C → Page B
+Page D → Page B
+
+Since many pages point to Page B:
+Page B receives a higher ranking score.
+
+Advantages:
+• Better than simple keyword counting
+• More difficult to manipulate
+
+Limitations:
+• Spammers may create fake websites linking to each other
+• These groups are called Link Farms
+
+------------------------------------------------------------
+HITS ALGORITHM (HUBS AND AUTHORITIES)
+
+The HITS algorithm classifies webpages into:
+1. Hub Pages
+2. Authority Pages
+
+Hub Page: A page that links to many useful resources.
+
+Authority Page: A page containing valuable information on a topic.
+
+Example:
+
+Hub:
+Top AI Resources
+
+Links:
+• AI Tutorial
+• AI Book
+• AI Research Paper
+
+Authorities:
+• AI Tutorial
+• AI Book
+• AI Research Paper
+
+------------------------------------------------------------
+SPAMMING IN HITS
+
+The HITS algorithm is more vulnerable to spam than PageRank.
+
+A spammer can:
+1. Create a page linking to many good authority pages.
+2. Gain a high hub score.
+3. Add links to their own low-quality pages.
+4. Those pages receive undeserved authority scores.
+
+Result: Low-quality webpages can rank highly even when they provide little value.
+
+------------------------------------------------------------
+ADVANTAGES OF SEARCH ENGINES
+
+• Fast information retrieval
+• Access to billions of webpages
+• Supports text, image, video, and document search
+• Helps education and research
+• Easy to use
+• Saves time and effort
+• Available 24/7
+• Continuously updated
+
+------------------------------------------------------------
+LIMITATIONS OF SEARCH ENGINES
+
+• Can return irrelevant results
+• Spam pages may appear
+• Information may be outdated
+• Ranking algorithms are not perfect
+• Privacy concerns may exist
+• Large result sets can be overwhelming
+
+------------------------------------------------------------
+POPULAR SEARCH ENGINES
+
+Google
+• Founded in 1998
+• Most widely used search engine
+• Uses advanced ranking algorithms
+
+Bing
+• Developed by Microsoft
+• Supports web, image, and video search
+
+Yahoo
+• One of the earliest search engines
+• Popular web portal and search service
+
+DuckDuckGo
+• Focuses on user privacy
+• Minimal user tracking
+
+Baidu
+• Popular search engine in China
+
+Yandex
+• Popular search engine in Russia
+
+------------------------------------------------------------
+SEARCH ENGINE PIPELINE SUMMARY
+
+1. Web Crawling
+        ↓
+2. Data Collection
+        ↓
+3. Tokenization
+        ↓
+4. Indexing
+        ↓
+5. Inverted Index Creation
+        ↓
+6. User Query
+        ↓
+7. Query Processing
+        ↓
+8. Ranking
+        ↓
+9. Search Engine Results Page (SERP)
+
+------------------------------------------------------------
+KEY TERMS TO REMEMBER
+
+Search Engine: Software that finds information on the web
+Query: User's search request
+Web Crawler: Bot that collects webpage data
+Tokenization: Breaking text into words/tokens
+Index: Organized structure for fast searching
+Inverted Index: Word → Document mapping
+Ranking: Ordering results according to relevance
+SERP: Search Engine Results Page
+PageRank: Link-based ranking algorithm
+HITS: Hub and Authority ranking algorithm
+Search Spamming: Manipulating rankings unfairly
+
+------------------------------------------------------------
+FOUNDATION FOR BUILDING A SMART SEARCH ENGINE
+
+Before building a smart search engine, understand these concepts in order:
+1. Crawling
+2. Tokenization
+3. Text Normalization
+4. Indexing
+5. Inverted Index
+6. Query Processing
+7. Ranking Algorithms
+8. Relevance Scoring
+9. Spam Detection
+10. Search Result Presentation
+
+These are the core building blocks used in modern search systems such as Google, 
+Bing, Elasticsearch, Lucene, Solr, and enterprise search platforms.
+------------------------------------------------------------
