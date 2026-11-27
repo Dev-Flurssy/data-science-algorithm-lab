@@ -4,7 +4,7 @@ A Data Structures & Algorithms (DSA) project that implements the core concepts b
 
 ---
 
-## 🚀 Project Overview
+## Project Overview
 
 Imagine having hundreds of documents on your computer:
 
@@ -209,77 +209,8 @@ smart-document-search-engine/
 │
 ├── main.py
 ├── requirements.txt
-├── .gitignore
 └── README.md
 ```
-
----
-
-##  Development Roadmap
-
-### Milestone 1 — Research & Project Setup
-
-- Understand how search engines work
-- Create GitHub repository
-- Prepare document dataset
-- Design project architecture
-
----
-
-### Milestone 2 — Document Processing
-
-- Read TXT files
-- Extract text
-- Convert text to lowercase
-- Remove punctuation
-- Tokenize words
-
----
-
-### Milestone 3 — Basic Search
-
-- Implement linear search
-- Search across multiple documents
-- Return matching results
-- Handle invalid and empty queries
-
----
-
-### Milestone 4 — Inverted Index
-
-- Build the index using dictionaries
-- Map terms to document IDs
-- Implement indexed search
-- Compare against linear search
-
----
-
-### Milestone 5 — Search Improvements
-
-- Binary search on sorted vocabulary
-- Phrase matching
-- Document ranking
-
----
-
-### Milestone 6 — Testing & Benchmarking
-
-- Evaluate different dataset sizes
-- Measure execution times
-- Compare search methods
-- Analyze time and space complexity
-
----
-
-### Milestone 7 — Documentation & Presentation
-
-- Complete documentation
-- Add architecture diagrams
-- Include screenshots
-- Present benchmark results
-- Write a technical article about the project
-
----
 
 ## How the Search Process Works
 

@@ -1,7 +1,7 @@
-------------------------------------------------------------
 INTRODUCTION TO SEARCH ENGINES
 
-A search engine is a software system that helps users find relevant information from a very large collection of data on the Internet.
+A search engine is a software system that helps users find relevant 
+information from a very large collection of data on the Internet.
 
 Example:
 Imagine a library containing millions of books.
@@ -10,7 +10,8 @@ Imagine a library containing millions of books.
 • This would take a very long time.
 • Instead, a librarian quickly finds the books related to your topic.
 
-A search engine acts like a digital librarian, helping users find websites, documents, images, videos, and other information from billions of web pages.
+A search engine acts like a digital librarian, helping users find websites, 
+documents, images, videos, and other information from billions of web pages.
 
 Purpose:
 • Fast information retrieval
@@ -31,9 +32,7 @@ Without search engines:
 Search engines make information accessible within seconds.
 
 Example:
-
-Search Query:
-Python Programming Tutorials
+Search Query: Python Programming Tutorials
 
 Result:
 1. Python Official Documentation
@@ -52,12 +51,8 @@ WHAT IS A SEARCH QUERY?
 A query is the word, phrase, or question entered by a user into a search engine.
 
 Example:
-
-Search Query:
-Best laptops for programming
-
-Search Engine Goal:
-Retrieve webpages related to programming laptops.
+Search Query: Best laptops for programming
+Search Engine Goal: Retrieve webpages related to programming laptops.
 
 Properties:
 • Represents user intent
@@ -70,7 +65,6 @@ WHAT IS A SEARCH INDEX?
 A search index is a specially organized data structure used by a search engine to find information quickly.
 
 Library Example:
-
 Instead of searching every book, a librarian uses a catalog:
 
 Data Structures → Shelf A3
@@ -93,19 +87,15 @@ WHAT IS AN INVERTED INDEX?
 An inverted index is the most important data structure used in modern search engines.
 
 It maps:
-
 Word → Documents Containing That Word
 
 Example:
-
 Documents:
-
 Doc1: Python is easy
 Doc2: Python is powerful
 Doc3: Java is powerful
 
 Inverted Index:
-
 Python   → Doc1, Doc2
 Java     → Doc3
 easy     → Doc1
@@ -120,7 +110,6 @@ Advantages:
 SEARCH ENGINE ARCHITECTURE
 
 A search engine consists of three major components:
-
 1. Web Crawler (Spider)
 2. Indexer
 3. Search Interface
@@ -137,7 +126,6 @@ Functions:
 • Discovers new webpages
 
 Example:
-
 Website A
    ↓
 Website B
@@ -158,9 +146,7 @@ Functions:
 • Stores searchable information
 
 Example:
-
-Webpage:
-Learning Python Programming
+Webpage: Learning Python Programming
 
 Indexed Keywords:
 • learning
@@ -187,7 +173,6 @@ Functions:
 HOW A SEARCH ENGINE WORKS
 
 A search engine generally works in four stages:
-
 Crawling
    ↓
 Indexing
@@ -199,11 +184,8 @@ Ranking
 ------------------------------------------------------------
 STEP 1: CRAWLING
 
-Definition:
 The process of collecting information from webpages.
-
-Performed By:
-Web Crawlers (Spiders/Bots)
+Performed By: Web Crawlers (Spiders/Bots)
 
 Activities:
 • Visit webpages
@@ -211,13 +193,11 @@ Activities:
 • Follow hyperlinks
 • Discover new webpages
 
-Output:
-A collection of webpage data.
+Output: A collection of webpage data.
 
 ------------------------------------------------------------
 STEP 2: INDEXING
 
-Definition:
 The process of organizing collected data into searchable structures.
 
 Activities:
@@ -227,9 +207,7 @@ Activities:
 • Store document references
 
 Example:
-
-Page:
-Artificial Intelligence Applications
+Page: Artificial Intelligence Applications
 
 Tokens:
 • artificial
@@ -241,13 +219,10 @@ The tokens are stored in the search index.
 ------------------------------------------------------------
 STEP 3: TOKENIZATION
 
-Definition:
 Tokenization is the process of breaking text into smaller units called tokens.
 
 Example:
-
-Text:
-Learning Python Programming
+Text: Learning Python Programming
 
 Tokens:
 • Learning
@@ -262,7 +237,6 @@ Purpose:
 ------------------------------------------------------------
 STEP 4: QUERY PROCESSING
 
-Definition:
 The process of understanding and handling the user's search request.
 
 Example Query:
@@ -274,13 +248,11 @@ Activities:
 • Match query terms with the index
 • Retrieve candidate documents
 
-Output:
-A list of matching documents.
+Output: A list of matching documents.
 
 ------------------------------------------------------------
 STEP 5: RANKING
 
-Definition:
 The process of determining which results are most relevant.
 
 Ranking Factors:
