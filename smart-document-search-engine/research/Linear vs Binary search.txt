@@ -39,12 +39,10 @@ Process:
 6 ✅ Found
 
 Result: Position = 4
-
 Time Complexity: O(n)
 
 Relationship to Search Engines
-Suppose a search engine stores:
-100 Billion Web Pages
+Suppose a search engine stores: 100 Billion Web Pages
 User Query: Python Tutorial
 
 A Linear Search approach would be:
@@ -55,8 +53,7 @@ Check Page 3
 Check Page 100 Billion
 
 This would be extremely slow.
-Therefore:
-Real search engines do NOT use Linear Search to search all webpages.
+Therefore: Real search engines do NOT use Linear Search to search all webpages.
 
 Linear Search is mainly useful for:
 • Small datasets
@@ -80,10 +77,11 @@ Step 2: Middle = 9
 7 < 9
 Search Left Half
 
-Step 3:Found 7
-
+Step 3: Found 7
 Time Complexity: O(log n)
-Example Comparison: Data Size = 1,000,000 Items
+
+Example Comparison: 
+Data Size = 1,000,000 Items
 
 Linear Search: Up to 1,000,000 comparisons
 Binary Search: About 20 comparisons
@@ -118,7 +116,6 @@ Therefore: Search engines use indexes instead of performing Binary Search direct
 THE BIG IDEA BEHIND SEARCH ENGINES
 
 Linear Search Philosophy: Search everything.
-
 Binary Search Philosophy: Reduce the search space.
 
 Search Engine Philosophy:
@@ -146,7 +143,6 @@ Check Doc4 ✅
 
 This is essentially a Linear Search.
 Time Complexity: O(n)
-
 As the number of documents grows, performance decreases.
 
 ------------------------------------------------------------
@@ -192,7 +188,7 @@ Check Every Document
 
 Time Complexity: O(n)
 With Inverted Index: Python → Doc1, Doc4
-Search Cost:Near O(1) or O(log n)
+Search Cost: Near O(1) or O(log n)
 
 Advantages:
 • Extremely fast retrieval
@@ -206,7 +202,8 @@ WHERE BINARY SEARCH IS STILL USED INSIDE SEARCH ENGINES
 Search engines do not use Binary Search as the primary search method.
 However, Binary Search is used internally.
 
-Example 1: Dictionary Lookup
+Example 1: 
+Dictionary Lookup
 
 Vocabulary:
 AI
@@ -221,8 +218,7 @@ To locate "Python": Binary Search can be used.
 ------------------------------------------------------------
 EXAMPLE 2: AUTOCOMPLETE
 
-User Types:
-Py
+User Types: Py
 
 Possible Matches:
 Python
@@ -245,14 +241,11 @@ Binary Search may be used to:
 WHAT YOU SHOULD BUILD FIRST
 
 PHASE 1: SIMPLE SEARCH
-
 Goal: Learn how searching works.
-
 Method: Linear Search
 
 Example:
-For every document:
-    Compare query with document
+For every document: Compare query with document
 
 Advantages:
 • Easy to understand
@@ -338,34 +331,6 @@ PageRank
 Semantic Search
       ↓
 AI Search Engines
-
-------------------------------------------------------------
-KEY TAKEAWAY
-
-Linear Search and Binary Search are the foundations of all searching techniques.
-A smart search engine does not directly search every document.
-
-Instead, it uses:
-Crawling
-      ↓
-Tokenization
-      ↓
-Indexing
-      ↓
-Inverted Index
-      ↓
-Query Processing
-      ↓
-Ranking
-      ↓
-Search Results
-
-Think of it this way:
-Linear Search = Check Everything
-Binary Search = Check Half Each Time
-Search Engine = Use an Index So You Don't Need To Check Everything
-
-This idea is what makes modern search engines capable of searching billions of webpages within milliseconds.
 
 ------------------------------------------------------------
 SMART SEARCH ENGINE ROADMAP

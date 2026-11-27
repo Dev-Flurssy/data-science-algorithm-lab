@@ -56,7 +56,6 @@ depending on the indexing structure.
 ADVANTAGES OF BUILDING AN INDEX BEFORE SEARCHING
 
 1. MUCH FASTER SEARCHING
-
 Without Index: Scan all records.
 With Index: Jump directly to matching records.
 

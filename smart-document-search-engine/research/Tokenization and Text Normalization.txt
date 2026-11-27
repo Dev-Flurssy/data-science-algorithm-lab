@@ -94,7 +94,6 @@ PYTHON
 python
 
 Query:
-
 python
 ↓
 python

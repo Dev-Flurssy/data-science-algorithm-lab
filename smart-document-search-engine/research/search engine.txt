@@ -66,7 +66,6 @@ A search index is a specially organized data structure used by a search engine t
 
 Library Example:
 Instead of searching every book, a librarian uses a catalog:
-
 Data Structures → Shelf A3
 Python → Shelf B2
 Machine Learning → Shelf C8
@@ -85,9 +84,7 @@ Without an index, the search engine would need to scan every webpage whenever a 
 WHAT IS AN INVERTED INDEX?
 
 An inverted index is the most important data structure used in modern search engines.
-
-It maps:
-Word → Documents Containing That Word
+It maps: Word → Documents Containing That Word
 
 Example:
 Documents:
@@ -239,8 +236,7 @@ STEP 4: QUERY PROCESSING
 
 The process of understanding and handling the user's search request.
 
-Example Query:
-machine learning tutorials
+Example Query: machine learning tutorials
 
 Activities:
 • Break query into tokens
@@ -262,8 +258,7 @@ Ranking Factors:
 • Popularity
 • User experience
 
-Output:
-The most relevant pages appear at the top of the Search Engine Results Page (SERP).
+Output: The most relevant pages appear at the top of the Search Engine Results Page (SERP).
 
 ------------------------------------------------------------
 SEARCH ENGINE INPUTS
@@ -284,7 +279,8 @@ Output:
 ------------------------------------------------------------
 SEARCH ENGINE SPAMMING
 
-Search engine spamming is the practice of manipulating search engine rankings so that webpages appear higher in results than they deserve.
+Search engine spamming is the practice of manipulating search engine rankings
+so that webpages appear higher in results than they deserve.
 
 Purpose:
 • Gain visibility
@@ -292,7 +288,6 @@ Purpose:
 • Trick ranking algorithms
 
 Example:
-
 A webpage repeatedly writes:
 Best laptop
 Best laptop
@@ -311,17 +306,14 @@ Problems Caused:
 PAGERANK
 
 PageRank is a ranking algorithm that measures the importance of a webpage based on links pointing to it.
-
-Basic Idea:
-A webpage becomes important when other important pages link to it.
+Basic Idea: A webpage becomes important when other important pages link to it.
 
 Example:
 Page A → Page B
 Page C → Page B
 Page D → Page B
 
-Since many pages point to Page B:
-Page B receives a higher ranking score.
+Since many pages point to Page B: Page B receives a higher ranking score.
 
 Advantages:
 • Better than simple keyword counting
@@ -339,13 +331,10 @@ The HITS algorithm classifies webpages into:
 2. Authority Pages
 
 Hub Page: A page that links to many useful resources.
-
 Authority Page: A page containing valuable information on a topic.
 
 Example:
-
-Hub:
-Top AI Resources
+Hub: Top AI Resources
 
 Links:
 • AI Tutorial
