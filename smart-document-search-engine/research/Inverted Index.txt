@@ -1,0 +1,557 @@
+------------------------------------------------------------
+INVERTED INDEX AND ITS RELATIONSHIP TO SEARCH ENGINES
+
+An Inverted Index is the most important data structure used inside a search engine.
+
+Without an inverted index, modern search engines such as Google, Bing, Elasticsearch, and Lucene would be too slow to handle billions of searches.
+
+You can think of an inverted index as the "brain" of a search engine's retrieval system.
+
+------------------------------------------------------------
+WHAT PROBLEM DOES AN INVERTED INDEX SOLVE?
+
+Suppose we have the following documents:
+
+Doc1:
+Python Programming Basics
+
+Doc2:
+Machine Learning with Python
+
+Doc3:
+Football News Today
+
+User Query:
+
+Python
+
+Without an Inverted Index:
+
+The search engine must check:
+
+Doc1 ✅
+Doc2 ✅
+Doc3 ❌
+
+For millions of documents this becomes:
+
+O(n)
+
+where n = number of documents.
+
+This is very slow.
+
+------------------------------------------------------------
+THE SEARCH ENGINE SOLUTION
+
+Instead of checking every document, the search engine builds an Inverted Index.
+
+Documents:
+
+Doc1:
+Python Programming Basics
+
+Doc2:
+Machine Learning with Python
+
+Doc3:
+Football News Today
+
+Inverted Index:
+
+Python      → Doc1, Doc2
+Programming → Doc1
+Basics      → Doc1
+Machine     → Doc2
+Learning    → Doc2
+Football    → Doc3
+News        → Doc3
+Today       → Doc3
+
+------------------------------------------------------------
+HOW SEARCH WORKS USING AN INVERTED INDEX
+
+User Query:
+
+Python
+
+Search Engine Action:
+
+Look up:
+
+Python → Doc1, Doc2
+
+Results Returned:
+
+Doc1
+Doc2
+
+Done.
+
+Notice:
+
+The search engine never checked Doc3.
+
+------------------------------------------------------------
+WHY SEARCH ENGINES USE INVERTED INDEXES
+
+Without Inverted Index:
+
+Query
+    ↓
+Scan Every Document
+    ↓
+Find Matches
+
+With Inverted Index:
+
+Query
+    ↓
+Lookup Word
+    ↓
+Get Matching Documents
+
+Advantages:
+
+• Much faster
+• Requires fewer comparisons
+• Scales to billions of documents
+• Supports real-time searching
+
+------------------------------------------------------------
+RELATIONSHIP BETWEEN LINEAR SEARCH AND INVERTED INDEX
+
+Linear Search:
+
+Check every document one by one.
+
+Example:
+
+Search:
+Python
+
+Check Doc1
+Check Doc2
+Check Doc3
+Check Doc4
+Check Doc5
+
+Cost:
+
+O(n)
+
+------------------------------------------------------------
+INVERTED INDEX APPROACH
+
+Search:
+Python
+
+Lookup:
+
+Python → Doc1, Doc2
+
+Cost:
+
+Much smaller than O(n)
+
+Result:
+
+Almost instant retrieval.
+
+------------------------------------------------------------
+RELATIONSHIP BETWEEN BINARY SEARCH AND INVERTED INDEX
+
+Binary Search and Inverted Index share the same goal:
+
+Avoid searching everything.
+
+Binary Search:
+
+Reduce search space by half.
+
+Inverted Index:
+
+Directly jump to matching documents.
+
+Example:
+
+Binary Search:
+
+1,000,000 records
+      ↓
+500,000
+      ↓
+250,000
+      ↓
+125,000
+      ↓
+...
+
+until found.
+
+Inverted Index:
+
+Python
+      ↓
+Doc1, Doc2
+
+Found immediately.
+
+------------------------------------------------------------
+HOW AN INVERTED INDEX FITS INTO A SEARCH ENGINE
+
+Complete Search Engine Pipeline:
+
+1. Web Crawling
+        ↓
+2. Data Collection
+        ↓
+3. Tokenization
+        ↓
+4. Normalization
+        ↓
+5. Inverted Index Creation
+        ↓
+6. Query Processing
+        ↓
+7. Ranking
+        ↓
+8. Results Display
+
+------------------------------------------------------------
+STEP 1: WEB CRAWLING
+
+Purpose:
+
+Collect webpages from the Internet.
+
+Example:
+
+Crawler visits:
+
+• wikipedia.org
+• github.com
+• geeksforgeeks.org
+
+Output:
+
+Raw webpage content.
+
+------------------------------------------------------------
+STEP 2: TOKENIZATION
+
+Purpose:
+
+Break text into words.
+
+Document:
+
+Python Programming Basics
+
+Tokens:
+
+python
+programming
+basics
+
+------------------------------------------------------------
+STEP 3: NORMALIZATION
+
+Purpose:
+
+Convert words into a standard form.
+
+Examples:
+
+PYTHON
+Python
+python
+
+Become:
+
+python
+
+Examples:
+
+running
+runs
+runner
+
+May Become:
+
+run
+
+Techniques:
+
+• Lowercasing
+• Stemming
+• Lemmatization
+• Stop-word removal
+
+------------------------------------------------------------
+STEP 4: BUILDING THE INVERTED INDEX
+
+Documents:
+
+Doc1:
+The quick brown fox
+
+Doc2:
+The lazy dog
+
+After tokenization:
+
+the
+quick
+brown
+fox
+lazy
+dog
+
+Create Index:
+
+the   → Doc1, Doc2
+quick → Doc1
+brown → Doc1
+fox   → Doc1
+lazy  → Doc2
+dog   → Doc2
+
+------------------------------------------------------------
+STEP 5: QUERY PROCESSING
+
+User Query:
+
+quick fox
+
+Search Engine Process:
+
+Find:
+
+quick → Doc1
+fox → Doc1
+
+Intersection:
+
+Doc1
+
+Result:
+
+Doc1
+
+------------------------------------------------------------
+STEP 6: RANKING
+
+Sometimes many documents match a query.
+
+Example:
+
+Query:
+
+Python
+
+Matches:
+
+Doc1
+Doc2
+Doc10
+Doc57
+Doc120
+
+The search engine then decides:
+
+Which document is most relevant?
+
+Ranking Factors:
+
+• Keyword frequency
+• TF (Term Frequency)
+• TF-IDF
+• BM25
+• Popularity
+• Backlinks
+• User behavior
+
+Result:
+
+Most relevant pages appear first.
+
+------------------------------------------------------------
+TYPES OF INVERTED INDEXES
+
+1. RECORD-LEVEL INVERTED INDEX
+
+Stores:
+
+Word → Documents
+
+Example:
+
+Python → Doc1, Doc2
+
+Advantages:
+
+• Smaller size
+• Faster to build
+
+Disadvantages:
+
+• Cannot easily support phrase searching
+
+------------------------------------------------------------
+2. WORD-LEVEL (POSITIONAL) INVERTED INDEX
+
+Stores:
+
+Word → Document + Position
+
+Example:
+
+Doc1:
+
+Python Programming Is Fun
+
+Index:
+
+Python      → (Doc1, Position 1)
+Programming → (Doc1, Position 2)
+Is          → (Doc1, Position 3)
+Fun         → (Doc1, Position 4)
+
+Advantages:
+
+• Supports phrase search
+• Supports proximity search
+• More accurate retrieval
+
+Example Query:
+
+"Python Programming"
+
+The engine verifies that:
+
+Python is immediately followed by Programming.
+
+------------------------------------------------------------
+HOW GOOGLE USES AN INVERTED INDEX
+
+Simplified Process:
+
+Billions of Webpages
+        ↓
+Tokenization
+        ↓
+Create Massive Inverted Index
+        ↓
+Store on Servers
+        ↓
+User Searches
+        ↓
+Lookup Matching Terms
+        ↓
+Rank Results
+        ↓
+Display Results
+
+Google does not search the web in real-time whenever you search.
+
+Instead:
+
+Google searches its gigantic inverted index.
+
+------------------------------------------------------------
+ADVANTAGES OF INVERTED INDEXES
+
+• Extremely fast searching
+• Supports full-text search
+• Scales to billions of documents
+• Enables phrase searching
+• Enables Boolean searching
+• Reduces CPU usage
+• Reduces query processing time
+• Used in modern search engines
+
+------------------------------------------------------------
+DISADVANTAGES OF INVERTED INDEXES
+
+• Requires additional storage
+• Updating the index can be expensive
+• Building the index takes time
+• Large indexes require compression techniques
+• Maintenance becomes difficult for huge datasets
+
+------------------------------------------------------------
+WHY INVERTED INDEX IS ESSENTIAL FOR YOUR SMART SEARCH ENGINE
+
+If you are building a Smart Search Engine, the Inverted Index should be your first major feature after tokenization.
+
+Roadmap:
+
+Phase 1:
+Linear Search
+
+Phase 2:
+Tokenization
+
+Phase 3:
+Normalization
+
+Phase 4:
+Inverted Index ✅
+
+Phase 5:
+Boolean Search
+(AND, OR, NOT)
+
+Phase 6:
+TF-IDF Ranking
+
+Phase 7:
+BM25 Ranking
+
+Phase 8:
+Autocomplete
+
+Phase 9:
+Spell Correction
+
+Phase 10:
+Semantic Search
+
+------------------------------------------------------------
+KEY TAKEAWAY
+
+Linear Search
+=
+Check Every Document
+
+Binary Search
+=
+Reduce Search Space
+
+Inverted Index
+=
+Directly Jump To Relevant Documents
+
+Search engines are fast because they do NOT search every webpage.
+
+Instead they use:
+
+Word
+      ↓
+Inverted Index Lookup
+      ↓
+Matching Documents
+      ↓
+Ranking
+      ↓
+Search Results
+
+That is why the Inverted Index is considered the foundation of every modern search engine.
+
+------------------------------------------------------------
+ONE-LINE EXAM DEFINITION
+
+An Inverted Index is a data structure that stores a mapping from words (terms) to the documents containing those words, allowing search engines to retrieve relevant documents quickly without scanning every document.
+
+------------------------------------------------------------
