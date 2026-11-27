@@ -1,0 +1,685 @@
+------------------------------------------------------------
+WHY SEARCH ENGINES USE TOKENIZATION AND TEXT NORMALIZATION
+
+Search engines do not understand text the same way humans do.
+
+Humans read:
+
+"Python Programming Basics"
+
+and instantly understand its meaning.
+
+Computers see:
+
+P
+y
+t
+h
+o
+n
+(space)
+P
+r
+o
+g
+r
+a
+m
+m
+i
+n
+g
+
+Therefore, before searching can happen, the search engine must process the text into a format that computers can understand.
+
+This is why search engines use:
+
+1. Tokenization
+2. Text Normalization
+
+------------------------------------------------------------
+WHAT IS TOKENIZATION?
+
+Definition:
+
+Tokenization is the process of breaking text into smaller pieces called tokens.
+
+Example:
+
+Text:
+
+Python Programming Basics
+
+After Tokenization:
+
+["Python", "Programming", "Basics"]
+
+Each token becomes a searchable unit.
+
+------------------------------------------------------------
+WHAT IS TEXT NORMALIZATION?
+
+Definition:
+
+Text Normalization is the process of converting text into a standard and consistent format.
+
+Purpose:
+
+Ensure similar words are treated as the same word.
+
+Examples:
+
+"PYTHON"
+"Python"
+"python"
+
+Become:
+
+"python"
+
+Another Example:
+
+"café"
+
+Becomes:
+
+"cafe"
+
+Another Example:
+
+"running"
+"runs"
+"runner"
+
+May become:
+
+"run"
+
+------------------------------------------------------------
+WHY TOKENIZATION IS NEEDED
+
+Suppose a webpage contains:
+
+Python Programming Tutorial
+
+User searches:
+
+Python
+
+Without Tokenization:
+
+The entire sentence is treated as one block:
+
+"Python Programming Tutorial"
+
+Finding individual words becomes difficult.
+
+With Tokenization:
+
+["python", "programming", "tutorial"]
+
+Now the search engine can quickly find:
+
+python
+
+------------------------------------------------------------
+WHY NORMALIZATION IS NEEDED
+
+Suppose a webpage contains:
+
+PYTHON
+
+User searches:
+
+python
+
+Without Normalization:
+
+PYTHON ≠ python
+
+No match found.
+
+With Normalization:
+
+PYTHON
+↓
+python
+
+Query:
+
+python
+↓
+python
+
+Match Found ✅
+
+------------------------------------------------------------
+WHAT HAPPENS IF WE SKIP TOKENIZATION?
+
+Document:
+
+Machine Learning with Python
+
+User Query:
+
+Python
+
+Without Tokenization:
+
+The search engine must compare the query against the entire sentence.
+
+Search becomes slow and inefficient.
+
+------------------------------------------------------------
+WHAT HAPPENS IF WE SKIP NORMALIZATION?
+
+Document:
+
+Running
+
+User Query:
+
+run
+
+Without Normalization:
+
+Running ≠ run
+
+No match found.
+
+Users receive poor results.
+
+------------------------------------------------------------
+ORDER OF OPERATIONS IN A SEARCH ENGINE
+
+Search engines typically follow this sequence:
+
+Raw Text
+      ↓
+Text Normalization
+      ↓
+Tokenization
+      ↓
+Stop Word Removal
+      ↓
+Stemming/Lemmatization
+      ↓
+Inverted Index Creation
+      ↓
+Search Ready
+
+------------------------------------------------------------
+STEP 1: RAW TEXT
+
+Original Text:
+
+The Full-Text Database Jumped Over The Lazy Café Dog
+
+This is the text collected from a webpage.
+
+------------------------------------------------------------
+STEP 2: TEXT NORMALIZATION
+
+Purpose:
+
+Make text consistent.
+
+Operations:
+
+• Convert to lowercase
+• Remove accents
+• Standardize characters
+• Remove extra spaces
+
+Example:
+
+Before:
+
+The Full-Text Database Jumped Over The Lazy Café Dog
+
+After:
+
+the full-text database jumped over the lazy cafe dog
+
+Notice:
+
+Café
+↓
+cafe
+
+The
+↓
+the
+
+------------------------------------------------------------
+STEP 3: TOKENIZATION
+
+Purpose:
+
+Split the sentence into searchable words.
+
+Input:
+
+the full-text database jumped over the lazy cafe dog
+
+Output:
+
+[
+the,
+full-text,
+database,
+jumped,
+over,
+the,
+lazy,
+cafe,
+dog
+]
+
+These are now individual tokens.
+
+------------------------------------------------------------
+STEP 4: STOP WORD REMOVAL
+
+Purpose:
+
+Remove very common words that add little meaning.
+
+Common Stop Words:
+
+the
+a
+an
+is
+are
+of
+in
+to
+
+Before:
+
+the full-text database jumped over the lazy cafe dog
+
+After:
+
+full-text
+database
+jumped
+over
+lazy
+cafe
+dog
+
+Notice:
+
+the
+
+was removed.
+
+------------------------------------------------------------
+STEP 5: STEMMING OR LEMMATIZATION
+
+Purpose:
+
+Convert related words into a common root form.
+
+Examples:
+
+running
+runs
+runner
+
+↓
+
+run
+
+Examples:
+
+jumped
+jumping
+jumps
+
+↓
+
+jump
+
+Input:
+
+database
+jumped
+lazy
+
+Possible Stemmed Output:
+
+databas
+jump
+lazi
+
+These may not look like real words, but they allow matching related terms.
+
+------------------------------------------------------------
+STEP 6: BUILD THE INVERTED INDEX
+
+After processing:
+
+Document:
+
+The Full-Text Database Jumped Over The Lazy Café Dog
+
+Final Tokens:
+
+fulltext
+databas
+jump
+over
+lazi
+cafe
+dog
+
+The search engine stores:
+
+fulltext → Doc1
+databas → Doc1
+jump → Doc1
+over → Doc1
+lazi → Doc1
+cafe → Doc1
+dog → Doc1
+
+This becomes the Inverted Index.
+
+------------------------------------------------------------
+STEP 7: USER SEARCHES
+
+User Query:
+
+Databases Jumping
+
+The query goes through the SAME pipeline.
+
+Original Query:
+
+Databases Jumping
+
+Normalization:
+
+databases jumping
+
+Tokenization:
+
+databases
+jumping
+
+Stemming:
+
+databas
+jump
+
+Now Search Engine Looks Up:
+
+databas → Doc1
+jump → Doc1
+
+Result:
+
+Doc1 Found ✅
+
+------------------------------------------------------------
+WHY THE SAME PIPELINE IS APPLIED TO DOCUMENTS AND QUERIES
+
+Suppose we index:
+
+jumped
+
+but the user searches:
+
+jumping
+
+Without normalization:
+
+jumped ≠ jumping
+
+No match.
+
+With normalization:
+
+jumped
+↓
+jump
+
+jumping
+↓
+jump
+
+Match Found ✅
+
+------------------------------------------------------------
+TOKENIZATION TYPES
+
+1. WORD TOKENIZATION
+
+Input:
+
+Python Programming Basics
+
+Output:
+
+["Python",
+ "Programming",
+ "Basics"]
+
+Most common search engine tokenizer.
+
+------------------------------------------------------------
+2. CHARACTER TOKENIZATION
+
+Input:
+
+Python
+
+Output:
+
+[
+P,
+y,
+t,
+h,
+o,
+n
+]
+
+Useful for:
+
+• Spelling correction
+• OCR
+• Language modeling
+
+------------------------------------------------------------
+3. SUBWORD TOKENIZATION
+
+Input:
+
+unhappiness
+
+Output:
+
+[
+un,
+happi,
+ness
+]
+
+Used heavily in:
+
+• BERT
+• GPT
+• Modern LLMs
+
+------------------------------------------------------------
+4. N-GRAM TOKENIZATION
+
+Input:
+
+Python
+
+Trigram Example:
+
+[
+Pyt,
+yth,
+tho,
+hon
+]
+
+Useful for:
+
+• Autocomplete
+• Fuzzy search
+• Typo tolerance
+
+------------------------------------------------------------
+RELATIONSHIP TO INVERTED INDEX
+
+Tokenization produces tokens.
+
+Example:
+
+["python",
+ "programming",
+ "tutorial"]
+
+These tokens are inserted into the Inverted Index.
+
+Inverted Index:
+
+python → Doc1
+programming → Doc1
+tutorial → Doc1
+
+Without tokenization:
+
+The inverted index cannot be built properly.
+
+------------------------------------------------------------
+RELATIONSHIP TO SEARCH ENGINES
+
+Search Engine Pipeline:
+
+Web Crawling
+      ↓
+Text Extraction
+      ↓
+Text Normalization
+      ↓
+Tokenization
+      ↓
+Stop Word Removal
+      ↓
+Stemming/Lemmatization
+      ↓
+Inverted Index Creation
+      ↓
+User Query Processing
+      ↓
+Ranking
+      ↓
+Search Results
+
+------------------------------------------------------------
+REAL-WORLD EXAMPLE
+
+Webpage:
+
+"The Full-Text Database Jumped Over The Lazy Café Dog"
+
+Pipeline:
+
+1. Lowercase
+
+the full-text database jumped over the lazy cafe dog
+
+2. Tokenize
+
+the
+full-text
+database
+jumped
+over
+the
+lazy
+cafe
+dog
+
+3. Remove Stop Words
+
+full-text
+database
+jumped
+over
+lazy
+cafe
+dog
+
+4. Stem
+
+fulltext
+databas
+jump
+over
+lazi
+cafe
+dog
+
+5. Create Inverted Index
+
+fulltext → Doc1
+databas → Doc1
+jump → Doc1
+over → Doc1
+lazi → Doc1
+cafe → Doc1
+dog → Doc1
+
+Search Ready ✅
+
+------------------------------------------------------------
+KEY TAKEAWAY
+
+Tokenization
+=
+Break Text Into Searchable Units
+
+Normalization
+=
+Make Similar Words Consistent
+
+Why Search Engines Use Them:
+
+• Faster searching
+• Better matching
+• Supports spelling variations
+• Handles upper/lower case differences
+• Supports stemming and ranking
+• Makes Inverted Indexes possible
+
+Most Important Relationship:
+
+Webpage
+      ↓
+Normalization
+      ↓
+Tokenization
+      ↓
+Inverted Index
+      ↓
+Search Engine
+
+Without Tokenization and Text Normalization,
+there is no efficient search engine.
+
+------------------------------------------------------------
+ONE-LINE EXAM DEFINITION
+
+Search engines use text normalization to standardize text and tokenization to split text into searchable units, allowing fast and accurate retrieval through an inverted index.
+
+------------------------------------------------------------
