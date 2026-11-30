@@ -1,0 +1,35 @@
+Neural Networks – A Short Educational Overview
+
+1. What Are Neural Networks?
+Neural networks are computational models inspired by the human brain’s structure and function. They consist of layers of interconnected nodes (called neurons) that process information and learn patterns from data.
+
+A typical neural network has:
+Input layer – receives raw data.
+Hidden layers – transform and extract features.
+Output layer – produces predictions or classifications.
+
+
+2. How They Work
+Each neuron takes inputs, applies weights, adds a bias, and passes the result through an activation function (e.g., ReLU, sigmoid).
+The network learns by adjusting these weights during training using algorithms like backpropagation and gradient descent.
+
+
+3. Applications
+Neural networks are used in:
+Image recognition (e.g., detecting objects in photos)
+Natural language processing (e.g., chatbots, translation)
+Predictive analytics (e.g., stock forecasting)
+Autonomous systems (e.g., self-driving cars)
+
+
+4. Key Advantages
+Can learn complex, non-linear relationships
+Adaptable to various types of data
+Robust to noise when trained well
+
+
+5. Limitations
+Require large datasets
+Computationally intensive
+Can be “black boxes” – hard to interpret
+
