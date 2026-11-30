@@ -1,0 +1,31 @@
+Database Management – A Short Educational Guide
+
+
+1. What is Database Management?
+Database Management refers to the process of storing, organizing, and controlling access to data using a Database Management System (DBMS). A DBMS is software that allows users to create, retrieve, update, and manage data efficiently while ensuring security and integrity.
+
+
+2. Key Functions of a DBMS
+Data Storage & Organization: Structures data into tables, rows, and columns for easy access.
+Data Retrieval: Uses query languages (like SQL) to fetch specific information.
+Data Security: Controls who can access or modify data.
+Data Integrity: Ensures accuracy and consistency across the database.
+Backup & Recovery: Protects data from loss due to system failures.
+
+
+3. Types of Databases
+Relational Databases: Store data in structured tables (e.g., MySQL, PostgreSQL).
+NoSQL Databases: Handle unstructured or semi-structured data (e.g., MongoDB).
+Distributed Databases: Spread data across multiple locations for scalability.
+
+
+4. Why Database Management Matters
+Efficient database management improves performance, security, and decision-making. It’s essential for businesses, research, and any system that relies on accurate, accessible information.
+
+
+5. Example Workflow
+Design: Define tables, fields, and relationships.
+Populate: Insert data into the database.
+Query: Retrieve data using SQL commands.
+Maintain: Update, secure, and back up regularly.
+
