@@ -1,0 +1,10 @@
+Linear Search
+
+FUNCTION linear_search(documents, query):
+    results = empty list
+
+    FOR each document in documents:
+        IF query exists in document:
+            ADD document ID to results
+
+    RETURN results
