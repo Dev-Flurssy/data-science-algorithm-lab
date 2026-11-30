@@ -1,0 +1,40 @@
+Computer Networks - Short Educational Document
+
+
+1. What is a Computer Network?
+A computer network is a system where multiple devices—such as computers, servers, and smartphones—are connected to share data, resources, and services. These connections can be wired (using cables) or wireless (using Wi-Fi or Bluetooth).
+
+
+2. Why Are Networks Important?
+Communication: Enables email, messaging, and video calls.
+Resource Sharing: Allows multiple users to access printers, files, and applications.
+Data Transfer: Facilitates quick exchange of information between devices.
+Internet Access: Connects devices to the global web.
+
+
+3. Types of Computer Networks
+LAN (Local Area Network): Covers a small area like an office or home.
+WAN (Wide Area Network): Spans large distances, connecting cities or countries.
+MAN (Metropolitan Area Network): Connects networks within a city.
+PAN (Personal Area Network): Small network for personal devices like phones and laptops.
+
+
+4. Key Components
+Router: Directs data between networks.
+Switch: Connects devices within a network.
+Cables/Wireless Access Points: Provide physical or wireless connections.
+Protocols: Rules for communication (e.g., TCP/IP).
+
+
+5. Basic Network Topologies
+Star: All devices connect to a central hub.
+Bus: Devices share a single communication line.
+Ring: Devices form a closed loop.
+Mesh: Every device connects directly to others.
+
+
+6. Security in Networks
+Protecting networks involves:
+Firewalls: Block unauthorized access.
+Encryption: Secures data during transfer.
+Authentication: Verifies user identity.
