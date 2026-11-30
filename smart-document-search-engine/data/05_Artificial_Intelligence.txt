@@ -1,0 +1,7 @@
+Artificial Intelligence
+
+Artificial Intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. 
+
+AI is a field of research that spans computer science, engineering, and mathematics, developing methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals. 
+
+AI has applications in various domains, including healthcare, education, transportation, and finance, and is used in everyday applications like voice assistants, recommendation systems, and smart devices. 
