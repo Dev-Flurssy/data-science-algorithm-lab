@@ -9,6 +9,6 @@ def linear_search(documents, query):
         content = content.lower()
 
         if query in content:
-            result.append(file_id)
+            results.append(file_id)
     
     return results
