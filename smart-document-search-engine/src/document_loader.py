@@ -1,6 +1,6 @@
 from pathlib import Path
 
-def load_document(directory):
+def load_documents(directory):
 
     directory= Path(directory)
 
@@ -20,7 +20,7 @@ def load_document(directory):
     for file in files:
         content = file.read_text(encoding='utf-8').strip()
 
-        document_id = file.stem()
+        document_id = file.stem
         documents[document_id] = content
 
     return documents
