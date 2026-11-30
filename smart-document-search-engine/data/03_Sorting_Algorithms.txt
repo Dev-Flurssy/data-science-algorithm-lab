@@ -1,0 +1,15 @@
+Sorting Algorithms 
+
+Sorting algorithms are essential in computer science for arranging data in a specific order, such as ascending or descending. 
+They are used in various applications, including:
+databases 
+file systems
+search engines
+data analytics. 
+
+Sorting algorithms can be classified into:
+comparison-based
+non-comparison-based sorts, 
+
+with each having its own time and space complexities and use cases. 
+Understanding these algorithms is crucial for designing efficient algorithms and solving complex problems.
