@@ -1,0 +1,53 @@
+Object-Oriented Programming (OOP) – A Short Educational Guide
+
+
+1. What is OOP?
+Object-Oriented Programming is a programming paradigm that organizes software design around objects rather than functions or logic.
+
+Objects: Entities that contain both data (attributes) and behavior (methods).
+Classes: Blueprints for creating objects.
+
+OOP makes code modular, reusable, and easier to maintain.
+
+2. Core Principles of OOP
+Encapsulation
+Bundling data and methods inside a single unit (class).
+Protects data from unintended interference.
+
+Inheritance
+Allows a class to derive properties and methods from another class.
+Promotes code reuse and hierarchical relationships.
+
+Polymorphism
+Enables methods to behave differently based on the object calling them.
+Supports flexibility and extensibility
+
+Abstraction
+Hides complex implementation details and exposes only essential features.
+Simplifies interaction with objects.
+
+
+3. Benefits of OOP
+Modularity: Code is organized into self-contained units.
+Reusability: Classes can be reused across projects.
+Scalability: Easy to extend and maintain.
+Maintainability: Changes in one part of the code have minimal impact elsewhere.
+
+
+4. Example in Python
+Pythonclass Animal:
+    def __init__(self, name):
+        self.name = name
+    
+    def speak(self):
+        print(f"{self.name} makes a sound.")
+
+class Dog(Animal):
+    def speak(self):
+        print(f"{self.name} barks.")
+
+# Usage
+pet = Dog("Buddy")
+pet.speak()  # Output: Buddy barks.
+
+
