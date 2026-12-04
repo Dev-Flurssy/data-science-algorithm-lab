@@ -66,3 +66,25 @@ def search_phrase(positional_index, query):
                 break
 
     return sorted(results)
+
+
+
+def search_phrase_linear(documents, query):
+    terms = tokenize(query)
+
+    if not terms:
+        return []
+
+    results = []
+
+    for doc_id, content in documents.items():
+        tokens = tokenize(content)
+
+        for i in range(len(tokens) - len(terms) + 1):
+
+            if tokens[i:i + len(terms)] == terms:
+                results.append(doc_id)
+                break
+
+    return results
+                
