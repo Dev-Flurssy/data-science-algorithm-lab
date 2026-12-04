@@ -10,3 +10,5 @@
 10. tests/test_tokenize_text
 11. src/inverted_index
 12. tests/test_inverted_index
+13. src/search_engine
+14. tests/test_search_engine
