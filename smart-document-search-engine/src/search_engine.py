@@ -20,3 +20,15 @@ def and_search(inverted_index, query):
     results = set.intersection(*postings)
 
     return sorted(results)
+
+def or_search(inverted_index, query):
+    terms = query.lower().split()
+
+    if not terms:
+        return []
+
+    results = set()
+    for term in terms:
+        results.update(inverted_index.get(term, []))
+
+    return sorted(results)
