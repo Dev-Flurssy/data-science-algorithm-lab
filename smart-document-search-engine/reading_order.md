@@ -15,3 +15,6 @@
 15. src/search_engine/positional_index
 16. tests/test_positional_index
 17. src/search_engine/search_phrase
+18. tests/test_search_phrase
+19. src/search_engine/linear_search_phrase
+20. tests/test_search_phrase/linear_search_phrase
