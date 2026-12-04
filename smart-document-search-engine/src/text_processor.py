@@ -12,5 +12,5 @@ def normalize_text(text):
 def tokenize(text):
     normalized_text = normalize_text(text)
 
-    tokens = normalized_text.strip()
+    tokens = normalized_text.split()
     return tokens
