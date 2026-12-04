@@ -1,3 +1,4 @@
+
 def search_single_term(inverted_index, query):
     query = query.strip().lower()
 
