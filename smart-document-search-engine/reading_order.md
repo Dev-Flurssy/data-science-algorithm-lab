@@ -1,7 +1,12 @@
 1. reasearch
 2. notebooks/exploration
 3. src/document_loader
-4. requirement/Linear Search
-5. src/linear_search
-6. notebooks/linear_search_test
-7. 
+4. tests/test_document_loader
+5. requirement/Linear Search
+6. src/linear_search
+7. tests/test_linear_search
+8. notebooks/linear_search_benchmarking
+9. src/text_processor
+10. tests/test_tokenize_text
+11. src/inverted_index
+12. tests/test_inverted_index
