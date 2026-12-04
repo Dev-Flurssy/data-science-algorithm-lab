@@ -22,6 +22,7 @@ def and_search(inverted_index, query):
 
     return sorted(results)
 
+
 def or_search(inverted_index, query):
     terms = query.lower().split()
 
@@ -31,5 +32,37 @@ def or_search(inverted_index, query):
     results = set()
     for term in terms:
         results.update(inverted_index.get(term, []))
+
+    return sorted(results)
+
+from src.text_processor import tokenize
+
+def search_phrase(positional_index, query):
+    
+    terms = tokenize(query)
+    if not terms:
+        return []
+
+    first_postings = positional_index.get(terms[0], {})
+    if not first_postings:
+        return []
+
+    results = []
+
+    for doc_id, first_position in first_postings.items():
+        for start_position in first_position:
+            phrase_found = True
+
+            for offset, term in enumerate(terms[1:], start=1):
+                term_postings = positional_index.get(term, {})
+                positions = term_postings.get(doc_id, [])
+
+                if start_position + offset not in positions:
+                    phrase_found = False
+                    break
+
+            if phrase_found:
+                results.append(doc_id)
+                break
 
     return sorted(results)
