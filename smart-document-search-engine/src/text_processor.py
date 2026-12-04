@@ -9,7 +9,7 @@ def normalize_text(text):
     return text
 
 
-def tokenize_text(text):
+def tokenize(text):
     normalized_text = normalize_text(text)
 
     tokens = normalized_text.strip()
