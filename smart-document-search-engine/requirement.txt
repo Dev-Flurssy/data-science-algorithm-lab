@@ -8,3 +8,16 @@ FUNCTION linear_search(documents, query):
             ADD document ID to results
 
     RETURN results
+
+
+Single Search Term
+
+INPUT: inverted_index, query
+
+NORMALIZE query
+
+IF query exists in index:
+    RETURN its document IDs
+
+OTHERWISE:
+    RETURN empty list
