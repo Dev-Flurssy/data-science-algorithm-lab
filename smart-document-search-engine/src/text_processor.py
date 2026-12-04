@@ -7,3 +7,10 @@ def normalize_text(text):
     text = re.sub(r'\s+', ' ', text).strip()
 
     return text
+
+
+def tokenize_text(text):
+    normalized_text = normalize_text(text)
+
+    tokens = normalized_text.strip()
+    return tokens
