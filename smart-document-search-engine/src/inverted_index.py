@@ -12,3 +12,4 @@ def build_inverted_index(documents):
             inverted_index[token].append(doc_id)
 
     return dict(inverted_index)
+    
