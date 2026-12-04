@@ -15,18 +15,20 @@ def build_inverted_index(documents):
 
 
 def build_positional_index(documents):
-    postional_index = {}
+    positional_index = {}
 
     for doc_id, content in documents.items():
         tokens = tokenize(content)
 
         for position, token in enumerate(tokens):
-            if token not in postional_index:
-                postional_index[token] = {}
+            
+            if token not in positional_index:
+                positional_index[token] = {}
 
-            if doc_id not in postional_index[token]:
-                postional_index[token][doc_id] = []
+            if doc_id not in positional_index[token]:
+                positional_index[token][doc_id] = []
 
-             postional_index[token][doc_id].append(position)
+            positional_index[token][doc_id].append(position)
 
-    return postional_index
+    return positional_index
+
