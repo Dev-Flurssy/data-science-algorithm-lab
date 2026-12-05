@@ -21,3 +21,5 @@
 21. tests/test_search_phrase/linear_search_phrase
 22. notebooks/linear_vs_index_search
 23. readmes/positional_inverted_analysis
+24. notebook/performance_scaling
+25. 
