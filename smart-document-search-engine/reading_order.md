@@ -22,4 +22,5 @@
 22. notebooks/linear_vs_index_search
 23. readmes/positional_inverted_analysis
 24. notebook/performance_scaling
-25. 
+25. readmes/scaling_performance_analysis
+26. 
