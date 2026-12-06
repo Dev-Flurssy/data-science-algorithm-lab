@@ -49,3 +49,9 @@ def test_or_search(indexes):
     inverted_index, _ = indexes
 
     assert or_search(inverted_index, 'machine python') == ['D1', 'D2', 'D3', 'D4']
+
+
+def test_phrase_search(indexes):
+    _, positional_index = indexes
+
+    assert search_phrase(positional_index, 'machine learning') == ['D1']
