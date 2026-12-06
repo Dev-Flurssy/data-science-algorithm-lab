@@ -20,10 +20,17 @@ def test_normalize_text_empty_string():
     result = normalize_text('')
     assert result == ''
 
+
 def test_tokenize_splits_words():
     result = tokenize('Machine learning is interesting')
     assert result == ['machine', 'learning', 'is', 'interesting']
 
+
 def test_tokenize_normalizes_before_splitting():
     result = tokenize('PYTHON, JavaScript!   HTML')
     assert result == ['python', 'javascript', 'html']
+
+
+def test_tokenize_empty_string():
+    result = tokenize('')
+    assert result == []
