@@ -37,3 +37,9 @@ def test_single_term_search_empty_query(indexes):
     inverted_index, _ = indexes
 
     assert search_single_term(inverted_index, '') == []
+
+
+def test_and_search(indexes):
+    inverted_index, _ = indexes
+
+    assert search_and(inverted_index, 'machine learning') == ['D1', 'D2', 'D3']
