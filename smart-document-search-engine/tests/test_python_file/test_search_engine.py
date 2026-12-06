@@ -53,6 +53,18 @@ def test_or_search(indexes):
     assert or_search(inverted_index, 'machine python') == ['D1', 'D2', 'D3', 'D4']
 
 
+def test_and_search_normalizes_punctuation(indexes):
+    inverted_index, _ = indexes
+
+    assert and_search(inverted_index, 'MACHINE, LEARNING!') == ['D1', 'D2', 'D3']
+
+
+def test_or_search_normalizes_punctuation(indexes):
+    inverted_index, _ = indexes
+
+    assert or_search(inverted_index, 'MACHINE, PYTHON!') == ['D1', 'D2', 'D3', 'D4']
+
+
 def test_phrase_search(indexes):
     _, positional_index = indexes
 
@@ -96,3 +108,5 @@ def test_indexed_and_linear_phrase_search_agree(sample_documents):
         linear_results = search_phrase_linear(sample_documents, query)
 
         assert set(indexed_results) == set(linear_results)
+
+
