@@ -31,3 +31,9 @@ def test_single_term_search_missing_word(indexes):
     inverted_index, _ = indexes
 
     assert search_single_term(inverted_index, 'quantum') == []
+
+
+def test_single_term_search_empty_query(indexes):
+    inverted_index, _ = indexes
+
+    assert search_single_term(inverted_index, '') == []
