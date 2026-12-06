@@ -1,5 +1,12 @@
 from src.text_processor import normalize_text, tokenize
 
-def text_normalize_lowercase():
+def test_normalize_text_lowercase():
     result = normalize_text('HELLO WORLD')
-    assert result == 'h'
+    assert result == 'hello world'
+
+
+def test_normalize_text_remove_punctuations():
+    result = normalize_text('Hello, World!')
+    assert result == 'hello world'
+
+
