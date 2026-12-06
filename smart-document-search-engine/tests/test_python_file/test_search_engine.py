@@ -17,3 +17,5 @@ def sample_documents():
 def indexes(sample_documents):
     inverted_index = build_inverted_index(sample_documents)
     positional_index = build_positional_index(sample_documents)
+
+    return inverted_index, positional_index
