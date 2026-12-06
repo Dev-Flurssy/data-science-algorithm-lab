@@ -19,3 +19,9 @@ def indexes(sample_documents):
     positional_index = build_positional_index(sample_documents)
 
     return inverted_index, positional_index
+
+
+def test_single_term_search(indexes):
+    inverted_index, _ = indexes
+
+    assert set(search_single_term(inverted_index, 'machine learning')) == {'D1', 'D2', 'D3'}
