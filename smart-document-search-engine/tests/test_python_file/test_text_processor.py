@@ -14,3 +14,12 @@ def test_normalize_text_removes_punctuation():
 def test_normalize_text_removes_extra_spaces():
     result = normalize_text('  Hello     World  ')
     assert result == 'hello world'
+
+
+def test_normalize_text_empty_string():
+    result = normalize_text('')
+    assert result == ''
+
+def test_tokenize_splits_words():
+    result = tokenize('Machine learning is interesting')
+    assert result == ['machine', 'learning', 'is', 'interesting']
