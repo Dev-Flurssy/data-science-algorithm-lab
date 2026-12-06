@@ -1,0 +1,19 @@
+from src.inverted_index import (build_inverted_index, build_positional_index)
+from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear)
+# use python -m pytest tests/test_python_file/test_search_engine.py -v in the root terminal to test 
+
+
+@pytest.fixture
+def sample_documents():
+    return{
+        'D1': 'machine learning is interesting',
+        'D2': 'machine systems support learning',
+        'D3': 'learning about machine technology',
+        'D4': 'python programming is useful'
+    }
+
+
+@pytest.fixture
+def indexes(sample_documents):
+    inverted_index = build_inverted_index(sample_documents)
+    positional_index = build_positional_index(sample_documents)
