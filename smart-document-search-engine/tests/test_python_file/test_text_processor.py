@@ -23,3 +23,7 @@ def test_normalize_text_empty_string():
 def test_tokenize_splits_words():
     result = tokenize('Machine learning is interesting')
     assert result == ['machine', 'learning', 'is', 'interesting']
+
+def test_tokenize_normalizes_before_splitting():
+    result = tokenize('PYTHON, JavaScript!   HTML')
+    assert result == ['python', 'javascript', 'html']
