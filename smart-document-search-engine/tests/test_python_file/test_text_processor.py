@@ -10,3 +10,6 @@ def test_normalize_text_remove_punctuations():
     assert result == 'hello world'
 
 
+def test_normalize_text_removes_extra_spaces():
+    result = normalize_text('  Hello     World  ')
+    assert result == 'hello world'
