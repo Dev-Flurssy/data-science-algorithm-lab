@@ -66,3 +66,8 @@ def test_phrase_search_missing_phrase(indexes):
     _, positional_index = indexes
 
     assert search_phrase(positional_index, 'quantum computing') == []
+
+def test_phrase_search_empty_query(indexes):
+    _, positional_index = indexes
+
+    assert search_phrase(positional_index, '') == []
