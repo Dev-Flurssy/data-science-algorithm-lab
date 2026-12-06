@@ -110,3 +110,45 @@ def test_indexed_and_linear_phrase_search_agree(sample_documents):
         assert set(indexed_results) == set(linear_results)
 
 
+
+def test_and_search_repeated_query_terms(indexes):
+    inverted_index, _ = indexes
+
+    assert search_and(inverted_index, 'machine machine') == ['D1', 'D2', 'D3']
+
+
+def test_or_search_repeated_query_terms(indexes):
+    inverted_index, _ = indexes
+
+    assert search_or(inverted_index, 'machine machine') == ['D1', 'D2', 'D3']
+
+
+def test_phrase_search_repeated_words():
+    documents = {
+        'D1': 'python python programming',
+        'D2': 'python programming python'
+    }
+
+    positional_index = build_positional_index(documents)
+
+    assert search_phrase(positional_index, 'python python') == ['D1']
+
+
+def test_phrase_search_extra_whitespace():
+    documents = {
+        'D1': 'machine learning is useful'
+    }
+
+    positional_index = build_positional_index(documents)
+
+    assert search_phrase(positional_index, '  machine   learning  ') == ['D1']
+ 
+
+def test_phrase_search_case_insensitive():
+    documents = {
+        'D1': 'Machine Learning is useful'
+    }
+
+    positional_index = build_positional_index(documents)
+
+    assert search_phrase(positional_index, 'MACHINE LEARNING') == ['D1']
