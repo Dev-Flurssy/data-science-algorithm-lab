@@ -24,3 +24,4 @@
 24. notebook/performance_scaling
 25. readmes/scaling_performance_analysis
 26. test/test_python_file/test_text_processor
+27. test/test_python_file/test_inverted_index
