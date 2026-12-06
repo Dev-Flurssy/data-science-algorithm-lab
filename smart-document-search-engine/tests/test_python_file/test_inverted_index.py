@@ -49,3 +49,7 @@ def test_build_positional_index():
     }
 
     index = build_positional_index(documents)
+
+    assert index['machine']['doc1'] == [0]
+    assert index['learning']['doc1'] == [1]
+    assert index['useful']['doc1'] == [3]
