@@ -1,3 +1,4 @@
+import pytest
 from src.inverted_index import (build_inverted_index, build_positional_index)
 from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear)
 # use python -m pytest tests/test_python_file/test_search_engine.py -v in the root terminal to test 
@@ -62,10 +63,12 @@ def test_phrase_search_reverse_order(indexes):
 
     assert search_phrase(positional_index, 'learning machine') == []
 
+
 def test_phrase_search_missing_phrase(indexes):
     _, positional_index = indexes
 
     assert search_phrase(positional_index, 'quantum computing') == []
+
 
 def test_phrase_search_empty_query(indexes):
     _, positional_index = indexes
@@ -75,3 +78,20 @@ def test_phrase_search_empty_query(indexes):
 
 def test_linear_phrase_search(sample_documents):
     assert search_phrase_linear(sample_documents, 'machine learning') == ['D1']
+
+
+def test_indexed_and_linear_phrase_search_agree(sample_documents):
+    inverted_index = build_positional_index(sample_documents)
+
+    queries = [
+        'machine learning',
+        'learning machine',
+        'python programming',
+        'quantum computing'
+    ]
+
+    for query in queries:
+        indexed_results = search_phrase(inverted_index, query)
+        linear_results = search_phrase_linear(sample_documents, query)
+
+        assert set(indexed_results) == set(linear_results)
