@@ -25,3 +25,9 @@ def test_single_term_search(indexes):
     inverted_index, _ = indexes
 
     assert set(search_single_term(inverted_index, 'machine learning')) == {'D1', 'D2', 'D3'}
+
+
+def test_single_term_search_missing_word(indexes):
+    inverted_index, _ = indexes
+
+    assert search_single_term(inverted_index, 'quantum') == []
