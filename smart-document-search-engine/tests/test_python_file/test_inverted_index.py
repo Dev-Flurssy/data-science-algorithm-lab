@@ -23,3 +23,11 @@ def test_inverted_index_does_not_duplicate_document_ids():
     index = build_inverted_index(documents)
 
     assert index['python'] == ['doc1']
+
+
+def test_inverted_index_empty_documents():
+    documents = {}
+
+    index = build_inverted_index(documents)
+
+    assert index == {}
