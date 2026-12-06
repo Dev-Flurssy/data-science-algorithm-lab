@@ -16,4 +16,10 @@ def test_build_inverted_index():
     assert set(index['python']) == {'doc3'}
 
 
-def test_
+def test_inverted_index_does_not_duplicate_document_ids():
+    documents={
+        'doc1': 'python python python programming'
+    }
+    index = build_inverted_index(documents)
+
+    assert index['python'] == ['doc1']
