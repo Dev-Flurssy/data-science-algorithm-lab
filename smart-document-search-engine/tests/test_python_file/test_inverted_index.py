@@ -8,3 +8,12 @@ def test_build_inverted_index():
         'doc2': 'machine learning is powerful',
         'doc3': 'python programming is useful'
     }
+
+    index = build_inverted_index(documents)
+
+    assert set(index['machine']) == {'doc1', 'doc2'}
+    assert set(index['learning']) == {'doc1', 'doc2'}
+    assert set(index['python']) == {'doc3'}
+
+
+def test_
