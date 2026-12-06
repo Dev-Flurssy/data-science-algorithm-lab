@@ -41,3 +41,11 @@ def test_inverted_index_empty_documents_content():
     index = build_inverted_index(documents)
 
     assert index == {}
+
+
+def test_build_positional_index():
+    documents = {
+        'doc1': 'machine learning is useful'
+    }
+
+    index = build_positional_index(documents)
