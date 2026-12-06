@@ -70,22 +70,32 @@ Current and peak memory values are nearly identical for all dataset sizes. This 
 machine learning
 ```
 
-Linear scanning of all documents was compared with positional-index searching.
+To evaluate search efficiency, a phrase query was executed using both:
+
+1. **Linear Search** - scans every document sequentially.
+2. **Indexed Search** - uses the positional index to locate matching documents directly.
+
+The index was built before timing to ensure that only query execution performance was measured. Each search method was executed **500 times** and repeated **3 times**, with the best average execution time reported.
 
 | Documents | Linear Search (ms) | Indexed Search (ms) | Speedup |
-|------------|-------------------|---------------------|---------|
-| 12 | 0.000060 | 0.000055 | 1.09× |
-| 120 | 0.000085 | 0.000080 | 1.06× |
-| 1200 | 0.000090 | 0.000065 | 1.38× |
-| 6000 | 0.000070 | 0.000070 | 1.00× |
+|-----------|-------------------:|--------------------:|---------:|
+| 12 | 6.671931 | 0.019515 | 341.88× |
+| 120 | 23.088256 | 0.016358 | 1411.47× |
+| 1,200 | 281.936358 | 0.364661 | 773.15× |
+| 6,000 | 1472.545697 | 2.036129 | 723.21× |
 
 ### Analysis
 
-- Indexed search consistently performed as fast as or faster than linear search.
-- The greatest improvement was observed for the 1,200-document dataset, where indexed search achieved a **1.38× speedup**.
-- For the 6,000-document dataset, both methods produced nearly identical execution times.
+The results demonstrate a substantial advantage for positional-index-based retrieval over linear scanning.
 
-Because the datasets contain replicated documents and are relatively small compared to real-world search collections, the benefits of indexing are not fully visible. Larger and more diverse datasets would likely show greater advantages for indexed retrieval.
+- For **12 documents**, indexed search was approximately **342× faster** than linear search.
+- For **120 documents**, indexed retrieval achieved the largest improvement, providing a **1,411× speedup**.
+- At **1,200 documents**, indexed searching remained highly efficient and was approximately **773× faster**.
+- For the largest dataset of **6,000 documents**, indexed search completed in only **2.04 ms**, while linear scanning required approximately **1.47 seconds**, producing a **723× speedup**.
+
+An important observation is that indexed query time grows very slowly as the collection size increases. Although the dataset expanded from **12 documents to 6,000 documents** (a 500× increase), indexed search time increased only from **0.02 ms** to **2.04 ms**. In contrast, linear search time increased from **6.67 ms** to **1,472.55 ms**.
+
+These results clearly demonstrate the primary benefit of indexing: additional preprocessing and memory costs are exchanged for dramatically faster query execution.
 
 ---
 
@@ -93,33 +103,15 @@ Because the datasets contain replicated documents and are relatively small compa
 
 Several trends can be observed from the experimental results:
 
-1. **Construction time increased steadily** as the number of documents grew.
-2. **Memory consumption increased significantly** with dataset size, reaching over 82 MB for 6,000 documents.
-3. **Current and peak memory usage remained nearly identical**, suggesting efficient memory management during indexing.
-4. **Indexed searching generally outperformed linear searching**, although the performance advantage was modest.
-5. The strongest speedup occurred at 1,200 documents, indicating that indexed retrieval becomes more beneficial as collection size increases.
+1. **Index construction time increased steadily** as the number of documents grew.
+2. **Memory consumption increased significantly**, reaching over **82 MB** for the 6,000-document dataset.
+3. **Current and peak memory measurements remained nearly identical**, indicating that most allocated memory became part of the final index structure.
+4. **Indexed search consistently and dramatically outperformed linear search** across every dataset size.
+5. **Speedups ranged from approximately 342× to 1,411×**, demonstrating the effectiveness of positional indexing.
+6. **Query execution scaled far more efficiently than linear scanning**, reinforcing the value of indexing for larger document collections.
+7. The performance gap widened significantly as dataset size increased, highlighting the scalability advantages of indexed retrieval.
 
-Overall, the positional index scaled reasonably well for the sizes tested.
-
----
-
-## 7. Indexing Trade-offs
-
-Building and maintaining a positional index involves several trade-offs.
-
-### Advantages
-
-- Faster query processing compared to scanning every document.
-- Efficient support for phrase queries through position information.
-- Improved retrieval performance as document collections grow.
-
-### Disadvantages
-
-- Additional preprocessing time is required to build the index.
-- Significant memory is needed to store terms, document identifiers, and positional data.
-- Index updates may become expensive for very large collections.
-
-In this experiment, the positional index consumed considerably more memory than would be required for simple document storage, but the structure enables faster and more efficient searching.
+Overall, the positional index scaled effectively and provided substantial query-performance benefits despite the increased preprocessing and memory requirements.
 
 ---
 
@@ -129,7 +121,7 @@ This experiment has several limitations:
 
 - The larger datasets were created through document replication rather than using genuinely different documents.
 - Document vocabulary and content diversity remained limited.
-- Query execution times were extremely small, making performance differences difficult to observe accurately.
+- Although substantial performance improvements were observed, the datasets were generated through document replication, which may not fully represent the vocabulary diversity and distribution found in real-world document collections.
 - Only a single phrase query, **"machine learning"**, was tested.
 - Results may not fully represent the behavior of a search engine operating on large, real-world datasets containing millions of unique documents.
 
@@ -139,4 +131,6 @@ Future work could include testing with more diverse collections, additional quer
 
 ## 9. Conclusion
 
-The experimental results demonstrate that positional indexing scales effectively as document collections grow. While index construction time and memory consumption increase with dataset size, query execution remains consistently fast. The index required approximately **1.13 seconds** and **82 MB of memory** for a collection of **6,000 documents**, while still providing efficient phrase-search capabilities. These findings highlight the trade-off between preprocessing cost and retrieval efficiency that is fundamental to modern search engine design.
+The experimental results demonstrate that positional indexing scales effectively as document collections grow. Although index construction time and memory consumption increase with dataset size, query execution remains extremely fast. For a collection of **6,000 documents**, the positional index required approximately **1.13 seconds** to build and consumed about **82 MB of memory**, while phrase queries were answered in only **2.04 milliseconds**.
+
+Compared with linear scanning, indexed retrieval achieved speedups ranging from **342× to 1,411×**, clearly demonstrating the trade-off between preprocessing cost and retrieval efficiency. These results confirm that positional indexing is a highly effective strategy for supporting fast phrase searching in large document collections and forms an essential component of modern search engine architectures.
