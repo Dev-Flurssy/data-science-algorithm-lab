@@ -110,17 +110,16 @@ def test_indexed_and_linear_phrase_search_agree(sample_documents):
         assert set(indexed_results) == set(linear_results)
 
 
-
 def test_and_search_repeated_query_terms(indexes):
     inverted_index, _ = indexes
 
-    assert search_and(inverted_index, 'machine machine') == ['D1', 'D2', 'D3']
+    assert and_search(inverted_index, 'machine machine') == ['D1', 'D2', 'D3']
 
 
 def test_or_search_repeated_query_terms(indexes):
     inverted_index, _ = indexes
 
-    assert search_or(inverted_index, 'machine machine') == ['D1', 'D2', 'D3']
+    assert or_search(inverted_index, 'machine machine') == ['D1', 'D2', 'D3']
 
 
 def test_phrase_search_repeated_words():
