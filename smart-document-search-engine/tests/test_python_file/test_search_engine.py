@@ -55,3 +55,9 @@ def test_phrase_search(indexes):
     _, positional_index = indexes
 
     assert search_phrase(positional_index, 'machine learning') == ['D1']
+
+
+def test_phrase_search_reverse_order(indexes):
+    _, positional_index = indexes
+
+    assert search_phrase(positional_index, 'learning machine') == []
