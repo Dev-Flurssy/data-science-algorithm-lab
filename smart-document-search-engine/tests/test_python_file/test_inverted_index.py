@@ -1,8 +1,5 @@
-
-from src.inverted_index import (
-    build_inverted_index,
-    build_positional_index
-)
+from src.inverted_index import (build_inverted_index, build_positional_index)
+# use python -m pytest tests/test_python_file/test_inverted_index.py -v to test in root terminal
 
 
 def test_build_inverted_index():
@@ -64,4 +61,7 @@ def test_positional_index_preserves_repeated_positions():
         'doc1': 'python is useful and python is powerful'
     }
 
-    
+    index = build_positional_index(documents)
+
+    assert index['python']['doc1'] == [0, 4]
+    assert index['is']['doc1'] == [1, 5]
