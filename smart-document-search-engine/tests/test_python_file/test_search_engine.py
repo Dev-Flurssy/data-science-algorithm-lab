@@ -71,3 +71,7 @@ def test_phrase_search_empty_query(indexes):
     _, positional_index = indexes
 
     assert search_phrase(positional_index, '') == []
+
+
+def test_linear_phrase_search(sample_documents):
+    assert search_phrase_linear(sample_documents, 'machine learning') == ['D1']
