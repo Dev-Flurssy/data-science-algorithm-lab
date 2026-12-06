@@ -31,3 +31,13 @@ def test_inverted_index_empty_documents():
     index = build_inverted_index(documents)
 
     assert index == {}
+
+
+def test_inverted_index_empty_documents_content():
+    documents = {
+        'doc1': ''
+    }
+
+    index = build_inverted_index(documents)
+
+    assert index == {}
