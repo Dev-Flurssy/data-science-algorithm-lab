@@ -2,6 +2,7 @@ import pytest
 from src.inverted_index import (build_inverted_index, build_positional_index)
 from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear)
 # use python -m pytest tests/test_python_file/test_search_engine.py -v in the root terminal to test 
+# run for all python -m pytest -v
 
 
 @pytest.fixture
@@ -25,7 +26,7 @@ def indexes(sample_documents):
 def test_single_term_search(indexes):
     inverted_index, _ = indexes
 
-    assert set(search_single_term(inverted_index, 'machine learning')) == {'D1', 'D2', 'D3'}
+    assert set(search_single_term(inverted_index, 'machine')) == {'D1', 'D2', 'D3'}
 
 
 def test_single_term_search_missing_word(indexes):
