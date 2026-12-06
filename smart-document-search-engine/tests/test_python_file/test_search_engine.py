@@ -42,4 +42,10 @@ def test_single_term_search_empty_query(indexes):
 def test_and_search(indexes):
     inverted_index, _ = indexes
 
-    assert search_and(inverted_index, 'machine learning') == ['D1', 'D2', 'D3']
+    assert and_search(inverted_index, 'machine learning') == ['D1', 'D2', 'D3']
+
+
+def test_or_search(indexes):
+    inverted_index, _ = indexes
+
+    assert or_search(inverted_index, 'machine python') == ['D1', 'D2', 'D3', 'D4']
