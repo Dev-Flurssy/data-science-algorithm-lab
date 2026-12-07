@@ -106,3 +106,18 @@ def test_update_positional_index_preserves_existing_documents():
     assert index['machine']['doc1'] == original_positions
     assert index['python']['doc2'] == [0]
 
+
+def test_update_positional_index_rejects_duplicate_document():
+    documents = {
+        'doc1': 'machine learning'
+    }
+
+    index = build_positional_index(documents)
+
+    with pytest.raises(ValueError):
+        update_positional_index(
+            index,
+            'doc1',
+            'python programming'
+        )
+
