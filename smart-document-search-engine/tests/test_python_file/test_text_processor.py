@@ -1,3 +1,4 @@
+import pytest
 from src.text_processor import normalize_text, tokenize
 #  python -m pytest tests/test_python_file/test_text_processor.py -v  to test in terminal of root folder
 
