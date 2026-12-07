@@ -65,3 +65,44 @@ def test_positional_index_preserves_repeated_positions():
 
     assert index['python']['doc1'] == [0, 4]
     assert index['is']['doc1'] == [1, 5]
+
+
+from src.inverted_index import update_positional_index
+
+
+def test_update_positional_index_adds_new_document():
+    documents = {
+        'doc1': 'machine learning is useful'
+    }
+
+    index = build_positional_index(documents)
+
+    update_positional_index(
+        index,
+        'doc2',
+        'python supports machine learning'
+    )
+
+    assert index['python']['doc2'] == [0]
+    assert index['machine']['doc2'] == [2]
+    assert index['learning']['doc2'] == [3]
+
+
+def test_update_positional_index_preserves_existing_documents():
+    documents = {
+        'doc1': 'machine learning is useful'
+    }
+
+    index = build_positional_index(documents)
+
+    original_positions = index['machine']['doc1'].copy()
+
+    update_positional_index(
+        index,
+        'doc2',
+        'python programming'
+    )
+
+    assert index['machine']['doc1'] == original_positions
+    assert index['python']['doc2'] == [0]
+
