@@ -1,6 +1,6 @@
 import pytest
 from src.inverted_index import (build_inverted_index, build_positional_index)
-from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear)
+from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear, search_ranked)
 # use python -m pytest tests/test_python_file/test_search_engine.py -v in the root terminal to test 
 # run for all python -m pytest -v
 
@@ -153,8 +153,6 @@ def test_phrase_search_case_insensitive():
     assert search_phrase(positional_index, 'MACHINE LEARNING') == ['D1']
 
 
-from src.search_engine import search_ranked
-
 
 def test_search_ranked_orders_by_frequency():
     documents = {
@@ -165,7 +163,7 @@ def test_search_ranked_orders_by_frequency():
 
     results = search_ranked(documents, 'python')
 
-     assert results == [
+    assert results == [
         ('D3', 4),
         ('D2', 2),
         ('D1', 1)
