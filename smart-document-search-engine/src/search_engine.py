@@ -90,4 +90,25 @@ def search_phrase_linear(documents, query):
                 break
 
     return results
-                
+
+
+def search_ranked(documents, query):
+    query_terms = tokenize(query)
+
+    if not query_terms:
+        return []
+
+    results = []
+
+    for doc_id, content in documents.items():
+        doc_tokens = tokenize(content)
+
+        score = sum(
+            doc_tokens.count(term)
+            for term in set(query_terms)
+        )
+
+        if score > 0:
+            results.append((doc_id, score))
+            
+    return results
