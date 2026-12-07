@@ -32,3 +32,21 @@ def build_positional_index(documents):
 
     return positional_index
 
+
+
+def update_positional_index(positional_index, document_id, content):
+    if any(document_id in postings for postings in positional_index.values()):
+        raise ValueError(f'Document {document_id} already exists in the index')
+
+    tokens = tokenize(content)
+
+    for position, token in enumerate(tokens):
+        if token not in positional_index:
+            positional_index[token] = {}
+
+        if document_id not in positional_index[token]:
+            positional_index[token][document_id] = []
+
+        positional_index[token][document_id].append(position)
+
+    return positional_index
