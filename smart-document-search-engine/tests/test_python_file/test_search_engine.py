@@ -195,3 +195,11 @@ def test_search_ranked_missing_query():
     }
 
     assert search_ranked(documents, 'quantum') == []
+
+
+def test_search_ranked_empty_query():
+    documents = {
+        'D1': 'python programming'
+    }
+
+    assert search_ranked(documents, '') == []
