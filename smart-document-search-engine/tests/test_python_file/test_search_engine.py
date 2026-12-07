@@ -164,3 +164,25 @@ def test_search_ranked_orders_by_frequency():
     }
 
     results = search_ranked(documents, 'python')
+
+     assert results == [
+        ('D3', 4),
+        ('D2', 2),
+        ('D1', 1)
+    ]
+
+
+def test_search_ranked_multiple_terms():
+    documents = {
+        'D1': 'machine learning machine',
+        'D2': 'machine learning learning learning',
+        'D3': 'machine computing'
+    }
+
+    results = search_ranked(documents, 'machine learning')
+
+    assert results == [
+        ('D2', 4),
+        ('D1', 3),
+        ('D3', 1)
+    ]
