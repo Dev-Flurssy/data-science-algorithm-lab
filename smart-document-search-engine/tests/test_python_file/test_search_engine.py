@@ -153,3 +153,14 @@ def test_phrase_search_case_insensitive():
     assert search_phrase(positional_index, 'MACHINE LEARNING') == ['D1']
 
 
+from src.search_engine import search_ranked
+
+
+def test_search_ranked_orders_by_frequency():
+    documents = {
+        'D1': 'python is useful',
+        'D2': 'python python programming',
+        'D3': 'python python python programming python'
+    }
+
+    results = search_ranked(documents, 'python')
