@@ -27,3 +27,4 @@
 27. test/test_python_file/test_inverted_index
 28. test/test_python_file/test_search_engine
 29. src/inverted_index/update_positional_index
+30. test/test_python_file/test_inverted_index.py/test_update_positional_index_adds_new_document
