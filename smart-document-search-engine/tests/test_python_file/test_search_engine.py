@@ -186,3 +186,12 @@ def test_search_ranked_multiple_terms():
         ('D1', 3),
         ('D3', 1)
     ]
+
+
+def test_search_ranked_missing_query():
+    documents = {
+        'D1': 'python programming',
+        'D2': 'machine learning'
+    }
+
+    assert search_ranked(documents, 'quantum') == []
