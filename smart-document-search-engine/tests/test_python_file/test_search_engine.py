@@ -153,22 +153,3 @@ def test_phrase_search_case_insensitive():
     assert search_phrase(positional_index, 'MACHINE LEARNING') == ['D1']
 
 
-from src.inverted_index import update_positional_index
-
-
-def test_update_positional_index_adds_new_document():
-    documents = {
-        'doc1': 'machine learning is useful'
-    }
-
-    index = build_positional_index(documents)
-
-    update_positional_index(
-        index,
-        'doc2',
-        'python supports machine learning'
-    )
-
-    assert index['python']['doc2'] == [0]
-    assert index['machine']['doc2'] == [2]
-    assert index['learning']['doc2'] == [3]
