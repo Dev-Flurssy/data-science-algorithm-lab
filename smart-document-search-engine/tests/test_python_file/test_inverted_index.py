@@ -121,3 +121,21 @@ def test_update_positional_index_rejects_duplicate_document():
             'python programming'
         )
 
+def test_update_positional_index_handles_empty_document():
+    documents = {
+        'doc1': 'machine learning'
+    }
+
+    index = build_positional_index(documents)
+
+    original_index = {
+        term: {
+            doc_id: positions.copy()
+            for doc_id, positions in postings.items()
+        }
+        for term, postings in index.items()
+    }
+
+    update_positional_index(index, 'doc2', '')
+
+    assert index == original_index
