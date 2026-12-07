@@ -1,5 +1,7 @@
+import pytest
 from src.inverted_index import (build_inverted_index, build_positional_index)
 # use python -m pytest tests/test_python_file/test_inverted_index.py -v to test in root terminal
+# run for all python -m pytest -v
 
 
 def test_build_inverted_index():
