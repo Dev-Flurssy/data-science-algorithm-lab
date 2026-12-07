@@ -1,4 +1,6 @@
 import pytest
+import math
+from collections import Counter
 from src.inverted_index import (build_inverted_index, build_positional_index)
 from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear, search_ranked)
 # use python -m pytest tests/test_python_file/test_search_engine.py -v in the root terminal to test 
