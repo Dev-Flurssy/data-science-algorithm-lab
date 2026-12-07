@@ -26,3 +26,4 @@
 26. test/test_python_file/test_text_processor
 27. test/test_python_file/test_inverted_index
 28. test/test_python_file/test_search_engine
+29. src/inverted_index/update_positional_index
