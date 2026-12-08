@@ -236,3 +236,15 @@ def test_search_tfidf_empty_query():
 
 def test_search_tfidf_empty_documents():
     assert search_tfidf({}, 'python') == []
+
+
+def test_search_tfidf_repeated_query_term():
+    documents = {
+        'D1': 'python programming',
+        'D2': 'python python programming'
+    }
+
+    normal_query = search_tfidf(documents, 'python')
+    repeated_query = search_tfidf(documents, 'python python')
+
+    assert normal_query == repeated_query
