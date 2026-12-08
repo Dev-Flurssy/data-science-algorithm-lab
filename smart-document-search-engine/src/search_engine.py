@@ -142,6 +142,7 @@ def search_tfidf(documents, query):
 
     total_docs = len(tokenized_docs)
 
+    
     # Calculate TF-IDF scores
     for document_id, tokens in tokenized_docs.items():
         term_counts = Counter(tokens)
