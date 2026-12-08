@@ -232,3 +232,7 @@ def test_search_tfidf_empty_query():
     }
 
     assert search_tfidf(documents, '') == []
+
+
+def test_search_tfidf_empty_documents():
+    assert search_tfidf({}, 'python') == []
