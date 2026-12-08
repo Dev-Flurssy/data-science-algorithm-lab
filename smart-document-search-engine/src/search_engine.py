@@ -1,6 +1,5 @@
 import math
 from collections import Counter
-from src.text_processor import (normalize_text, tokenize)
 
 def search_single_term(inverted_index, query):
     query = query.strip().lower()
