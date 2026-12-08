@@ -1,3 +1,6 @@
+import math
+from collections import Counter
+from src.text_processor import (normalize_text, tokenize)
 
 def search_single_term(inverted_index, query):
     query = query.strip().lower()
@@ -115,3 +118,28 @@ def search_ranked(documents, query):
     results.sort(key=lambda item: (-item[1], item[0]))
 
     return results
+
+def search_tfidf(documents, query):
+    query_terms = tokenize(query)
+
+    if not query_terms:
+        return []
+
+    results = []
+
+
+    tokenized_docs = {
+        document_id: tokenize(content),
+        for doc_id, content in documents.items()
+        }
+
+        doc_frequency = Counter(
+            term
+            for token in tokenized_docs.values()
+            for term in set(token)
+        )
+
+        if doc_frequency >0:
+            results.append((document_id, score))
+
+    results.sort(key=lambda item: (-item[1], item[0])
