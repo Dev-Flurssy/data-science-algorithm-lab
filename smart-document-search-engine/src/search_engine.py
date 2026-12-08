@@ -119,6 +119,7 @@ def search_ranked(documents, query):
 
     return results
 
+
 def search_tfidf(documents, query):
     query_terms = tokenize(query)
 
@@ -127,19 +128,34 @@ def search_tfidf(documents, query):
 
     results = []
 
-
     tokenized_docs = {
-        document_id: tokenize(content),
+        doc_id: tokenize(content)
         for doc_id, content in documents.items()
-        }
+    }
 
-        doc_frequency = Counter(
-            term
-            for token in tokenized_docs.values()
-            for term in set(token)
-        )
+    # Document frequency
+    doc_frequency = Counter(
+        term
+        for tokens in tokenized_docs.values()
+        for term in set(tokens)
+    )
 
-        if doc_frequency >0:
+    total_docs = len(documents)
+
+    for document_id, tokens in tokenized_docs.items():
+        score = 0
+
+        term_counts = Counter(tokens)
+
+        for term in query_terms:
+            if term in term_counts:
+                tf = term_counts[term]
+                idf = math.log(total_docs / doc_frequency[term])
+                score += tf * idf
+
+        if score > 0:
             results.append((document_id, score))
 
-    results.sort(key=lambda item: (-item[1], item[0])
+    results.sort(key=lambda item: (-item[1], item[0]))
+
+    return results
