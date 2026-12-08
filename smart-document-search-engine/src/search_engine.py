@@ -164,3 +164,23 @@ def search_tfidf(documents, query):
     results.sort(key=lambda item: (-item[1], item[0]))
 
     return results
+
+
+def search_normalized_tfidf(documents, query):
+    query_terms = tokenize(query)
+
+    if not query_terms:
+        return []
+
+    results = []
+
+    tokenized_docs = {
+        doc_id: tokenize(content),
+        for doc_id, content in documents.items()
+    }
+
+    doc_frequency = Counter(
+        term,
+        for tokens in tokenized_docs.items()
+        for term in set(tokens)
+    )
