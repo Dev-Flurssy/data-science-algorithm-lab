@@ -2,7 +2,7 @@ import pytest
 import math
 from collections import Counter
 from src.inverted_index import (build_inverted_index, build_positional_index)
-from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear, search_ranked)
+from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear, search_ranked, search_tfidf)
 # use python -m pytest tests/test_python_file/test_search_engine.py -v in the root terminal to test 
 # run for all python -m pytest -v
 
@@ -203,3 +203,15 @@ def test_search_ranked_empty_query():
     }
 
     assert search_ranked(documents, '') == []
+
+
+def test_search_tfidf_prioritizes_rare_terms():
+    documents = {
+        'D1': 'python neural',
+        'D2': 'python programming',
+        'D3': 'python programming',
+        'D4': 'python programming'
+    }
+
+    results = search_tfidf(documents, 'python neural')
+    assert results[0][0] == 'D1'
