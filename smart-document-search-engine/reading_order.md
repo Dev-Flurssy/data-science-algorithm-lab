@@ -31,6 +31,8 @@
 31. src/search_engine/search_ranked
 32. test/test_python_file/test_search_engine/search_ranked
 33. src/search_engine/search_tfidf
-34. test/test_python_file/test_search_engine/search_tfidf
-35. src/search_engine/search_normalized_tfidf
-36. test/test_python_file/test_search_engine/search_normalized_tfidf
+34. tests/test_notebooks/test_search_engine/search_tfidf
+35. tests/test_notebooks/test_search_engine/search_ranked vs search_tfidf 
+36. src/search_engine/search_normalized_tfidf
+37. test/test_python_file/test_search_engine/search_normalized_tfidf
+38. src/search_engine/search_bm2
