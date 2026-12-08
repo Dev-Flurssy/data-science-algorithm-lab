@@ -224,3 +224,11 @@ def test_search_tfidf_missing_query():
     }
 
     assert search_tfidf(documents, 'quantum') == []
+
+
+def test_search_tfidf_empty_query():
+    documents = {
+        'D1': 'python programming'
+    }
+
+    assert search_tfidf(documents, '') == []
