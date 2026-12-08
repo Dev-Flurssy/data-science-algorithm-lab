@@ -215,3 +215,12 @@ def test_search_tfidf_prioritizes_rare_terms():
 
     results = search_tfidf(documents, 'python neural')
     assert results[0][0] == 'D1'
+
+
+def test_search_tfidf_missing_query():
+    documents = {
+        'D1': 'python programming',
+        'D2': 'machine learning'
+    }
+
+    assert search_tfidf(documents, 'quantum') == []
