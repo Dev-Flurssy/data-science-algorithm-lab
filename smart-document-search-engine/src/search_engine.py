@@ -211,3 +211,30 @@ def search_normalized_tfidf(documents, query):
     results.sort(key=lambda item: (-item[1], item[0]))
 
     return results
+
+
+def search_bm25(documents, query, k1=1.5, b=0.75):
+    query_terms = set(tokenize(query))
+
+    if not query_terms or not documents:
+        return []
+
+    results = []
+
+    tokenized_docs = {
+        doc_id: tokenize(content)
+        for doc_id, content in documents.items()
+    }
+
+    total_docs = len(tokenized_docs)
+
+    doc_frequency = Counter(
+        term
+        for tokens in tokenized_docs.values()
+        for term in set(tokens)
+    )
+
+    average_doc_length = sum(
+        len(tokens)
+        for tokens in tokenized_docs.values()
+    ) / total_docs

@@ -35,4 +35,4 @@
 35. tests/test_notebooks/test_search_engine/search_ranked vs search_tfidf 
 36. src/search_engine/search_normalized_tfidf
 37. test/test_python_file/test_search_engine/search_normalized_tfidf
-38. src/search_engine/search_bm2
+38. src/search_engine/search_bm25
