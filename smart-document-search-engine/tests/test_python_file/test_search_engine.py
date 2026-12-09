@@ -271,3 +271,13 @@ def test_search_bm25_empty_query():
 
 def test_search_bm25_empty_documents():
     assert search_bm25({}, 'python') == []
+
+
+
+def test_search_bm25_no_matching_terms():
+    documents = {
+        'D1': 'python programming',
+        'D2': 'machine learning'
+    }
+
+    assert search_bm25(documents, 'quantum') == []
