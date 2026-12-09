@@ -2,7 +2,7 @@ import pytest
 import math
 from collections import Counter
 from src.inverted_index import (build_inverted_index, build_positional_index)
-from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear, search_ranked, search_tfidf)
+from src.search_engine import (search_single_term, and_search, or_search, search_phrase, search_phrase_linear, search_ranked, search_tfidf, search_bm25)
 # use python -m pytest tests/test_python_file/test_search_engine.py -v in the root terminal to test 
 # run for all python -m pytest -v
 
@@ -248,3 +248,14 @@ def test_search_tfidf_repeated_query_term():
     repeated_query = search_tfidf(documents, 'python python')
 
     assert normal_query == repeated_query
+
+def test_search_bm25_returns_ranked_results():
+    documents = {
+        'D1': 'python machine learning',
+        'D2': 'python python programming',
+        'D3': 'python machine learning python',
+        'D4': 'neural networks and deep learning'
+    }
+
+    results = search_bm25(documents, 'python learning')
+    assert [doc_id for doc_id, score in results] == ['D1', 'D2', 'D3', 'D4']
