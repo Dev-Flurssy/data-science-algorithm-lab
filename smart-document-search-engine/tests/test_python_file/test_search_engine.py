@@ -267,3 +267,7 @@ def test_search_bm25_empty_query():
     }
 
     assert search_bm25(documents, '') == []
+
+
+def test_search_bm25_empty_documents():
+    assert search_bm25({}, 'python') == []
