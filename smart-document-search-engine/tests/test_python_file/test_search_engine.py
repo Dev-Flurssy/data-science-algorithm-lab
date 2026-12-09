@@ -259,3 +259,11 @@ def test_search_bm25_returns_ranked_results():
 
     results = search_bm25(documents, 'python learning')
     assert [doc_id for doc_id, score in results] == ['D1', 'D2', 'D3', 'D4']
+
+
+def test_search_bm25_empty_query():
+    documents = {
+        'D1': 'python programming'
+    }
+
+    assert search_bm25(documents, '') == []
