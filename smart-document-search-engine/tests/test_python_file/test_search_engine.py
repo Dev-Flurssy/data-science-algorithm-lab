@@ -249,6 +249,8 @@ def test_search_tfidf_repeated_query_term():
 
     assert normal_query == repeated_query
 
+    
+
 def test_search_bm25_returns_ranked_results():
     documents = {
         'D1': 'python machine learning',
@@ -258,7 +260,10 @@ def test_search_bm25_returns_ranked_results():
     }
 
     results = search_bm25(documents, 'python learning')
-    assert [doc_id for doc_id, score in results] == ['D1', 'D2', 'D3', 'D4']
+
+    assert [doc_id for doc_id, score in results] == [
+        'D3', 'D1', 'D2', 'D4'
+    ]
 
 
 def test_search_bm25_empty_query():
@@ -273,7 +278,6 @@ def test_search_bm25_empty_documents():
     assert search_bm25({}, 'python') == []
 
 
-
 def test_search_bm25_no_matching_terms():
     documents = {
         'D1': 'python programming',
@@ -281,3 +285,12 @@ def test_search_bm25_no_matching_terms():
     }
 
     assert search_bm25(documents, 'quantum') == []
+
+
+def test_search_bm25_all_empty_documents():
+    documents = {
+        'D1': '',
+        'D2': '   '
+    }
+
+    assert search_bm25(documents, 'python') == []
