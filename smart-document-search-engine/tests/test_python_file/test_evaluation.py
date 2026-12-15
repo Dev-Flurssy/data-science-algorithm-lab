@@ -62,3 +62,9 @@ def test_recall_at_neg_1():
 
     with pytest.raises(ValueError):
         recall_at_k( retrieved_docs, relevant_docs, -1)
+
+def test_recall_at_empty_relevant_docs():
+    retrieved_docs = ['D1', 'D2', 'D3']
+    relevant_docs = set()
+
+    assert recall_at_k(retrieved_docs, relevant_docs, 3) == 0.0
