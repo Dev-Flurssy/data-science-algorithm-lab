@@ -10,4 +10,11 @@ def test_precision_at_3():
     retrieved_docs = ['D1', 'D2', 'D3', 'D4', 'D5']
     relevant_docs = {'D1', 'D2', 'D3'}
 
-    assert precision_at_k( retrieved_docs, relevant_docs, 3) == pytest.approx(1.0)
+    assert precision_at_k(retrieved_docs, relevant_docs, 3) == pytest.approx(1.0)
+
+def test_precision_at_5():
+    retrieved_docs = ['D1', 'D2', 'D3', 'D4', 'D5']
+    relevant_docs = {'D1', 'D3', 'D4'}
+
+    assert precision_at_k(retrieved_docs, relevant_docs, 5) == pytest.approx(0.67)
+
