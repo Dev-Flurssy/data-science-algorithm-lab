@@ -35,3 +35,14 @@ def recall_at_k(retrieved_docs, relevant_docs, k):
 
 
 def reciprocal_rank(retrieved_docs, relevant_docs):
+
+    if not retrieved_docs or not relevant_docs:
+        return 0.0
+
+    for rank, doc_id in enumerate(retrieved_docs, start=1):
+        if doc_id in relevant_docs:
+            rr = (1 / rank)
+            return rr
+
+    return 0.0
+        
