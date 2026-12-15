@@ -154,3 +154,21 @@ def test_mean_reciprocal_rank():
     ]
 
     assert mean_reciprocal_rank(retrieved_results, relevant_results) == pytest.approx(0.4583333333)
+
+
+def test_mean_reciprocal_rank_at_1():
+    retrieved_results = [
+        ['D1', 'D2', 'D3'],
+        ['D4', 'D5', 'D6'],
+        ['D7', 'D8', 'D9'],
+        ['D10', 'D11', 'D12']
+    ]
+
+    relevant_results = [
+        {'D1'},
+        {'D4'},
+        {'D7'},
+        {'D10'}
+    ]
+
+    assert mean_reciprocal_rank(retrieved_results, relevant_results) == pytest.approx(1.0)
