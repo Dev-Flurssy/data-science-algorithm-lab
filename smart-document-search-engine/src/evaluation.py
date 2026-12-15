@@ -13,4 +13,6 @@ def precision_at_k(retrieved_docs, relevant_docs, k):
     precision = float(relevant_count / k)
     return precision
 
-    
+
+
+def recall_at_k(retrieved_docs, relevant_docs, k):

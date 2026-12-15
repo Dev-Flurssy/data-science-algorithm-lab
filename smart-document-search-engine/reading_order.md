@@ -40,3 +40,6 @@
 40. src/evaluation/precision_at_k
 41. tests/test_notebooks/test_evaluation/precision_at_k
 42. test/test_python_file/test_evaluation/precision_at_k
+43. src/evaluation/recall_at_k
+44. tests/test_notebooks/test_evaluation/recall_at_k
+45. test/test_python_file/test_evaluation/recall_at_k
