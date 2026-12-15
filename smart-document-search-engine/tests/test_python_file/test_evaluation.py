@@ -3,7 +3,7 @@
 
 
 import pytest
-from src.evaluation import (precision_at_k, recall_at_k, reciprocal_rank)
+from src.evaluation import (precision_at_k, recall_at_k, reciprocal_rank, mean_reciprocal_rank)
 
 
 def test_precision_at_3():
