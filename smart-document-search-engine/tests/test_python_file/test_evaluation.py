@@ -3,7 +3,7 @@
 
 
 import pytest
-from src.evaluation import precision_at_k
+from src.evaluation import (precision_at_k, recall_at_k)
 
 
 def test_precision_at_3():
@@ -34,3 +34,19 @@ def test_precision_at_neg_1():
 
     with pytest.raises(ValueError):
         precision_at_k(retrieved_docs, relevant_docs, -1)
+
+
+
+def test_recall_at_3():
+    retrieved_docs = ['D1', 'D2', 'D3', 'D4', 'D5']
+    relevant_docs = {'D1', 'D2', 'D4'}
+
+    assert recall_at_k( retrieved_docs, relevant_docs, 3) == pytest.approx(0.4)
+
+def test_recall_at_5():
+
+
+def test_recall_at_0():
+
+
+def test_recall_at_neg_1():
