@@ -97,3 +97,13 @@ def test_reciprocal_rank_at_empty_relevant_docs():
 
     assert reciprocal_rank(retrieved_docs, relevant_docs) == 0.0
 
+
+def test_reciprocal_rank_at_empty_relevant_docs():
+    retrieved_docs =['D1', 'D2', 'D3', 'D4', 'D5']
+    relevant_docs  = {'D7'}
+
+    assert reciprocal_rank(retrieved_docs, relevant_docs) == 0.0
+
+4. No relevant document retrieved → 0.0.
+5. Empty retrieved documents → 0.0.
+6. Empty relevant documents → 0.0.
