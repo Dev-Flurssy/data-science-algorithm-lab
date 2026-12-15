@@ -117,3 +117,40 @@ def test_reciprocal_rank_at_empty_retrieved_and_relevant_docs():
     relevant_docs = set()
 
     assert reciprocal_rank(retrieved_docs, relevant_docs) == 0.0
+
+
+def test_mean_reciprocal_rank():
+    retrieved_results = [
+        ['D1', 'D2', 'D3'],
+        ['D4', 'D5', 'D6'],
+        ['D7', 'D8', 'D9'],
+        ['D10', 'D11', 'D12']
+    ]
+
+    relevant_results = [
+        {'D2'},
+        {'D4'},
+        {'D9'},
+        {'D15'}
+    ]
+
+    assert mean_reciprocal_rank( retrieved_results, relevant_results) == pytest.approx(0.4583333333)
+
+
+
+def test_mean_reciprocal_rank():
+    retrieved_results = [
+        ['D1', 'D2', 'D3'],
+        ['D4', 'D5', 'D6'],
+        ['D7', 'D8', 'D9'],
+        ['D10', 'D11', 'D12']
+    ]
+
+    relevant_results = [
+        {'D2'},
+        {'D4'},
+        {'D9'},
+        {'D15'}
+    ]
+
+    assert mean_reciprocal_rank(retrieved_results, relevant_results) == pytest.approx(0.4583333333)
