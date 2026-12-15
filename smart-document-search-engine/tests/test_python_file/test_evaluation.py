@@ -210,4 +210,16 @@ def test_mean_reciprocal_rank_at_mismatched_queries():
         mean_reciprocal_rank(retrieved_results, relevant_results) 
 
 
+
+def test_mean_reciprocal_rank_at_1():
+    retrieved_results = [
+        ['D1', 'D2', 'D3']
+    ]
+
+    relevant_results = [
+        {'D1'},
+    ]
+
+    assert mean_reciprocal_rank(retrieved_results, relevant_results) == pytest.approx(1.0)
+
     
