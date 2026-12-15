@@ -91,7 +91,9 @@ def test_reciprocal_rank_at_1():
 
     assert reciprocal_rank(retrieved_docs, relevant_docs) == pytest.approx(0.25)
 
+def test_reciprocal_rank_at_empty_relevant_docs():
+    retrieved_docs = ['D1', 'D2', 'D3']
+    relevant_docs = set()
 
-4. No relevant document retrieved → 0.0.
-5. Empty retrieved documents → 0.0.
-6. Empty relevant documents → 0.0.
+    assert reciprocal_rank(retrieved_docs, relevant_docs) == 0.0
+
