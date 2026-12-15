@@ -64,8 +64,3 @@ def mean_reciprocal_rank(retrieved_results, relevant_results):
 
     return mean
         
-    # 1. Loop thr+ugh each query's retrieved results
-    # 2. Calculate RR using reciprocal_rank()
-    # 3. Append each RR to reciprocal_ranks
-
-    # 4. Calculate and return the mean
