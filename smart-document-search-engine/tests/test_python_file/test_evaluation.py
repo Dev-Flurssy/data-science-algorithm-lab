@@ -172,3 +172,23 @@ def test_mean_reciprocal_rank_at_1():
     ]
 
     assert mean_reciprocal_rank(retrieved_results, relevant_results) == pytest.approx(1.0)
+
+
+def test_mean_reciprocal_rank_at_no_queries():
+    retrieved_results = [
+        ['D1', 'D2', 'D3'],
+        ['D4', 'D5', 'D6'],
+        ['D7', 'D8', 'D9'],
+        ['D10', 'D11', 'D12']
+    ]
+
+    relevant_results = [
+        {},
+        {},
+        {},
+        {}
+    ]
+
+    assert mean_reciprocal_rank(retrieved_results, relevant_results) == 0.0
+
+    
