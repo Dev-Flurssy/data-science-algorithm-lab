@@ -1,0 +1,13 @@
+# use python -m pytest tests/test_python_file/test_search_engine.py -v in the root terminal to test 
+# run for all python -m pytest -v
+
+
+import pytest
+from src.evaluation import precision_at_k
+
+
+def test_precision_at_3():
+    retrieved_docs = ['D1', 'D2', 'D3', 'D4', 'D5']
+    relevant_docs = {'D1', 'D2', 'D3'}
+
+    assert precision_at_k( retrieved_docs, relevant_docs, 3) == pytest.approx(1.0)

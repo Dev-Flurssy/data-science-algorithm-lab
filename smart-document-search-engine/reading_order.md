@@ -39,4 +39,4 @@
 39. test/test_python_file/test_search_engine/test_search_bm25_returns_ranked_results
 40. src/evaluation/precision_at_k
 41. tests/test_notebooks/test_evaluation/precision_at_k
-42. est/test_python_file/test_evaluation/precision_at_k
+42. test/test_python_file/test_evaluation/precision_at_k
