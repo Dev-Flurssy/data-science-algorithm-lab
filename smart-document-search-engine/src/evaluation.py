@@ -32,3 +32,6 @@ def recall_at_k(retrieved_docs, relevant_docs, k):
     recall = relevant_count / len(relevant_docs)
 
     return recall
+
+
+def reciprocal_rank(retrieved_docs, relevant_docs):

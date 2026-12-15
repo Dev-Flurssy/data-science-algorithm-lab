@@ -43,3 +43,6 @@
 43. src/evaluation/recall_at_k
 44. tests/test_notebooks/test_evaluation/recall_at_k
 45. test/test_python_file/test_evaluation/recall_at_k
+46. src/evaluation/reciprocal_rank
+47. tests/test_notebooks/test_evaluation/reciprocal_rank
+48. test/test_python_file/test_evaluation/reciprocal_rank
