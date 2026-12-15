@@ -45,4 +45,27 @@ def reciprocal_rank(retrieved_docs, relevant_docs):
             return rr
 
     return 0.0
+
+
+def mean_reciprocal_rank(retrieved_results, relevant_results):
+    if len(retrieved_results) != len(relevant_results):
+        raise ValueError('Both lists must have the same length')
+
+    if not retrieved_results:
+        return 0.0
+
+    reciprocal_ranks = []
+
+    for ret_doc, rel_doc in zip(retrieved_results, relevant_results):
+        rr = reciprocal_rank(ret_doc, rel_doc)
+        reciprocal_ranks.append(rr)
+
+    mean = sum(reciprocal_ranks) / len(reciprocal_ranks)
+
+    return mean
         
+    # 1. Loop thr+ugh each query's retrieved results
+    # 2. Calculate RR using reciprocal_rank()
+    # 3. Append each RR to reciprocal_ranks
+
+    # 4. Calculate and return the mean
