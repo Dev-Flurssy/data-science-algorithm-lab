@@ -37,3 +37,4 @@
 37. test/test_python_file/test_search_engine/search_normalized_tfidf
 38. src/search_engine/search_bm25
 39. test/test_python_file/test_search_engine/test_search_bm25_returns_ranked_results
+40. src/evaluation
