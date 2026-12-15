@@ -44,9 +44,12 @@ def test_recall_at_3():
     assert recall_at_k( retrieved_docs, relevant_docs, 3) == pytest.approx(0.4)
 
 def test_recall_at_5():
+    retrieved_docs = ['D1', 'D2', 'D3', 'D4', 'D5']
+    relevant_docs = {'D1', 'D2', 'D4'}
 
+    assert recall_at_k( retrieved_docs, relevant_docs, 5) == pytest.approx(0.6)
 
 def test_recall_at_0():
-
+    
 
 def test_recall_at_neg_1():
