@@ -210,16 +210,34 @@ def test_mean_reciprocal_rank_at_mismatched_queries():
         mean_reciprocal_rank(retrieved_results, relevant_results) 
 
 
+def test_mean_reciprocal_rank_at_no_doc():
+    retrieved_results = [
+        ['D1', 'D2', 'D3'],
+        ['D4', 'D5', 'D6'],
+        ['D7', 'D8', 'D9'],
+        ['D10', 'D11', 'D12']
+    ]
 
-def test_mean_reciprocal_rank_at_1():
+    relevant_results = [
+        {'D5'},
+        {'D7'},
+        {'D10'},
+        {'D15'}
+    ]
+
+    assert mean_reciprocal_rank(retrieved_results, relevant_results) == 0.0
+
+
+
+def test_mean_reciprocal_rank_at_one_query():
     retrieved_results = [
         ['D1', 'D2', 'D3']
     ]
 
     relevant_results = [
-        {'D1'},
+        {'D2'},
     ]
 
-    assert mean_reciprocal_rank(retrieved_results, relevant_results) == pytest.approx(1.0)
+    assert mean_reciprocal_rank(retrieved_results, relevant_results) == pytest.approx(0.5)
 
     
