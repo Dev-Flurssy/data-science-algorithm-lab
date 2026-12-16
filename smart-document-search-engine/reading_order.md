@@ -56,4 +56,6 @@
 50. notebooks/search_engine_optimization/benchmark_documents
 51. src/search_engine/prepare_corpus
 52. notebooks/search_engine_optimization/prepare_corpus
+53. src/search_engine/search_tfidf_prepared
+54. notebooks/search_engine_optimization/search_tfidf_prepared
     
