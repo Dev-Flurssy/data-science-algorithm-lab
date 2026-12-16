@@ -323,5 +323,48 @@ def prepare_corpus(documents):
         'average_doc_length': average_doc_length
     }
 
+    
+
+def search_tfidf_prepared(prepared_corpus, query):
+
+    query_terms = set(tokenize(query))
+
+    if not prepared_corpus or not query_terms:
+        return []
+
+    results = []
+
+    tokenized_docs = prepared_corpus['tokenized_docs']
+    term_frequencies = prepared_corpus['term_frequencies']
+    doc_frequency = prepared_corpus['doc_frequency']
+    total_docs = prepared_corpus['total_docs']
+
+    for document_id, tokens in tokenized_docs.items():
+
+        term_counts = term_frequencies[document_id]
+        score = 0.0
+
+        for term in query_terms:
+            tf = term_counts.get(term, 0)
+
+            if tf > 0:
+                df = doc_frequency[term]
+
+                idf = math.log(
+                    (total_docs + 1) / (df + 1)
+                ) + 1
+
+                score += tf * idf
+
+        if score > 0:
+            results.append((document_id, score))
+
+    results.sort(key=lambda item: (-item[1], item[0]))
+
+    return results
 
 
+   
+
+    
+    
