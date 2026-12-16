@@ -54,3 +54,6 @@
 48. test/test_python_file/test_evaluation/mean_reciprocal_rank
 49. tests/test_notebooks/test_evaluation/ranking_result
 50. notebooks/search_engine_optimization/benchmark_documents
+51. src/search_engine/prepare_corpus
+52. notebooks/search_engine_optimization/prepare_corpus
+    
