@@ -278,3 +278,50 @@ def search_bm25(documents, query, k1=1.5, b=0.75):
     results.sort(key=lambda item: (-item[1], item[0]))
 
     return results
+
+
+
+def prepare_corpus(documents):
+
+    if not documents:
+        return {}
+
+    tokenized_docs = {
+        doc_id: tokenize(content)
+        for doc_id, content in documents.items()
+    }
+
+    term_frequencies = {
+        doc_id: Counter(tokens)
+        for doc_id, tokens in tokenized_docs.items()
+    }
+
+    doc_frequency = Counter(
+        term
+        for tokens in tokenized_docs.values()
+        for term in set(tokens)
+    )
+
+    document_lengths = {
+        doc_id: len(tokens)
+        for doc_id, tokens in tokenized_docs.items()
+    }
+
+    total_docs = len(tokenized_docs)
+
+    average_doc_length = sum(
+        len(tokens)
+        for tokens in tokenized_docs.values()
+    ) / total_docs
+
+    return {
+        'tokenized_docs': tokenized_docs,
+        'term_frequencies': term_frequencies,
+        'doc_frequency': doc_frequency,
+        'document_lengths': document_lengths,
+        'total_docs': total_docs,
+        'average_doc_length': average_doc_length
+    }
+
+
+
