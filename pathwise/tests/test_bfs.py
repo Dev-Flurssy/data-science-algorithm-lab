@@ -24,4 +24,8 @@ def test_bfs_unreachable_destination():
     }
 
     result = bfs(disconnected_graph, 'A', 'D')
-    assert result == None
+    assert result is None
+
+def test_bfs_same_start_and_destination():
+    result = bfs(graph, 'University Main Gate', 'University Main Gate')
+    assert result == ['University Main Gate']
