@@ -7,6 +7,10 @@ def bfs(graph, start):
     if start not in graph:
         raise ValueError('Starting vertex does not exist in graph')
 
+    parent = {
+    start: None
+    }
+
     queue = deque()
     visited = set()
 
@@ -23,5 +27,6 @@ def bfs(graph, start):
             if neighbor not in visited:
                 queue.append(neighbor)
                 visited.add(neighbor)
+                parent[neighbor] = current
 
     return traversal_order
