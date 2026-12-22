@@ -43,6 +43,6 @@ def test_bfs_invalid_destination():
 
 
 def test_bfs_empty_graph():
-    graph = {}
+    empty_graph = {}
     with pytest.raises(ValueError):
-        bfs(graph, 'Administration Building', 'University Main Gate')
+        bfs(empty_graph, 'Administration Building', 'University Main Gate')
