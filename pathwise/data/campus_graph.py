@@ -1,4 +1,6 @@
-'University Main Gate': {
+graph ={
+    
+    'University Main Gate': {
     'Law Faculty': 100,
     'University Library': 300
 },
@@ -55,3 +57,4 @@
     'Main Bus Stop': 200,
     'Engineering Building': 700
 }
+       }
