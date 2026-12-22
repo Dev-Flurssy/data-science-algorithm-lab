@@ -1,15 +1,19 @@
 from collections import deque
 
-def bfs(graph, start):
+def bfs(graph, start, destination):
     if not graph:
         raise ValueError('Please insert a Graph')
 
     if start not in graph:
-        raise ValueError('Starting vertex does not exist in graph')
+        raise ValueError('Starting vertex does not exist in Graph')
 
-    parent = {
-    start: None
-    }
+    if destination not in graph:
+        raise ValueError('destination not in Graph')
+
+    if start == destination:
+        return [start]
+
+    parent = {start: None}
 
     queue = deque()
     visited = set()
@@ -17,11 +21,10 @@ def bfs(graph, start):
     queue.append(start)
     visited.add(start)
 
-    traversal_order = []
+    found = False
 
     while queue:
         current = queue.popleft()
-        traversal_order.append(current)
 
         for neighbor in graph[current]:
             if neighbor not in visited:
@@ -29,4 +32,22 @@ def bfs(graph, start):
                 visited.add(neighbor)
                 parent[neighbor] = current
 
-    return traversal_order
+                if neighbor == destination:
+                    found = True
+                    break
+
+        if found:
+            break
+
+    if not found:
+        return None
+
+    path = []
+    current = destination
+
+    while current is not None:
+        path.append(current)
+        current = parent[current]
+
+    path.reverse()
+    return path
