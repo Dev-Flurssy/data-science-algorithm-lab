@@ -59,4 +59,5 @@ def get_graph_statistics(graph):
     unique_edges = adjacencies // 2
     average_degree = adjacencies/vertices
 
-    return vertices, adjacencies, unique_edges, average_degree 
+    vertices, adjacencies, edges, degree = statistics
+    return statistics
