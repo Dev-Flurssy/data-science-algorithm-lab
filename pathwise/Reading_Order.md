@@ -3,3 +3,4 @@
 3. main/__init__
 4. notebooks/bfs
 5. tests/test_bfs
+6. data/graph_generator
