@@ -29,3 +29,7 @@ def test_bfs_unreachable_destination():
 def test_bfs_same_start_and_destination():
     result = bfs(graph, 'University Main Gate', 'University Main Gate')
     assert result == ['University Main Gate']
+
+def test_bfs_invalid_start():
+    with pytest.raises(ValueError):
+        bfs(graph, 'unknown', 'Administration Building')
