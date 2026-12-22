@@ -23,6 +23,22 @@ def generate_graph(num_vertices):
         graph[vertex][parent] = weight
         graph[parent][vertex] = weight
 
+    target_edges = (num_vertices * 3) // 2
+    current_edges = num_vertices - 1
+    extra_edges = target_edges - current_edges 
+
+    added_edges = 0
+    
+    while added_edges < extra_edges:
+        vertex_a = random.choice(vertices)
+        vertex_b = random.choice(vertices)
         
+        if vertex_a != vertex_b and vertex_b not in graph[vertex_a]:
+            weight = 250  
+            graph[vertex_a][vertex_b] = weight
+            graph[vertex_b][vertex_a] = weight
+
+            added_edges += 1
+    
     return graph
     
