@@ -41,3 +41,8 @@ def test_bfs_invalid_destination():
     with pytest.raises(ValueError):
         bfs(graph, 'Administration Building', 'unknown')
 
+
+def test_bfs_empty_graph():
+    graph = {}
+    with pytest.raises(ValueError):
+        bfs(graph, 'Administration Building', 'University Main Gate')
