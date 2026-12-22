@@ -53,11 +53,10 @@ def generate_graph(num_vertices):
 def get_graph_statistics(graph):
     if not graph:
         return None
-        
+
     vertices = len(graph)
     adjacencies = sum(len(neighbors) for neighbors in graph.values())
     unique_edges = adjacencies // 2
-    average_degree = adjacencies/vertices
+    average_degree = adjacencies / vertices
 
-    vertices, adjacencies, edges, degree = statistics
-    return statistics
+    return vertices, adjacencies, unique_edges, average_degree
