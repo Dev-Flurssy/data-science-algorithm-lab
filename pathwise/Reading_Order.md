@@ -5,3 +5,4 @@
 5. tests/test_bfs
 6. data/graph_generator
 7. notebooks/graph_generator
+8. test/bfs_traversal
