@@ -13,3 +13,15 @@ def test_bfs():
 def test_bfs_longer_route():
     result = bfs(graph, 'University Main Gate', 'Accommodation Area')
     assert result == ['University Main Gate', 'University Library', 'Engineering Building', 'Accommodation Area']
+
+
+def test_bfs_unreachable_destination():
+    disconnected_graph = {
+    'A': {'B': 10},
+    'B': {'A': 10},
+    'C': {'D': 20},
+    'D': {'C': 20}
+    }
+
+    result = bfs(disconnected_graph, 'A', 'D')
+    assert result == None
