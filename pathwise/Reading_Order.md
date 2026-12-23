@@ -15,3 +15,4 @@
 16. algorithms/dfs/benchmark_dfs
 18. notebooks/bfs_vs_dfs
 19. reports/DFS
+20. reports/BFS_VS_DFS
