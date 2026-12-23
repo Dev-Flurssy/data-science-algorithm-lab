@@ -8,3 +8,4 @@
 8. test/bfs_traversal
 9. data/graph_generator/get_graph_statistics
 10. algorithms/bfs/benchmark_bfs
+11. algorithms/dfs_traversal
