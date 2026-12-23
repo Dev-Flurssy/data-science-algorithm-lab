@@ -1,3 +1,6 @@
+import time
+
+
 def dfs_traversal(graph, start):
     if not graph:
         raise ValueError('Please insert a Graph')
@@ -22,3 +25,7 @@ def dfs_traversal(graph, start):
                 visited.add(neighbor)
 
     return traversal
+
+
+
+def benchmark_dfs(graph, start):
