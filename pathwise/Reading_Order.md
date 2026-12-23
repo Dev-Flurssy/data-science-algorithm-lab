@@ -7,7 +7,9 @@
 7. notebooks/graph_generator
 8. test/bfs_traversal
 9. data/graph_generator/get_graph_statistics
-10. algorithms/bfs/benchmark_bfs
-11. algorithms/dfs/dfs_traversal
-12. tests/test_dfs
-13. algorithms/dfs/benchmark_dfs
+11. algorithms/bfs/benchmark_bfs
+12. algorithms/dfs
+13. notebooks/dfs
+14. tests/test_dfs
+15. algorithms/dfs/benchmark_dfs
+16. notebooks/bfs_vs_dfs
