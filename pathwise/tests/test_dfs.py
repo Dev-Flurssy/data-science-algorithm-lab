@@ -13,6 +13,7 @@ def test_dfs_isolated_vertex():
     assert dfs_traversal(one_graph, 'A') == ['A']
 
 
+
 def test_dfs_disconnected_graph():
     disconnected_graph = {
     'A': {'B': 10},
@@ -23,7 +24,15 @@ def test_dfs_disconnected_graph():
 
     assert dfs_traversal(disconnected_graph, 'A') == ['A', 'B']
 
+
+
 def test_dfs_invalid_start():
     with pytests.raises(ValueError):
         dfs_traversal(graph, 'E')
 
+
+
+def test_dfs_empty_graph():
+    empty_graph = {}
+    with pytests.raises(ValueError):
+        dfs_traversal(empty_graph, 'E')
