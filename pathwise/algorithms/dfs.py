@@ -1,5 +1,3 @@
-
-
 def dfs_traversal(graph, start):
     if not graph:
         raise ValueError('Please insert a Graph')
@@ -11,7 +9,7 @@ def dfs_traversal(graph, start):
     visited = set()
     traversal = []
 
-    stack = stack.append(start)
+    stack.append(start)
     visited.add(start)
 
     while stack:
@@ -21,4 +19,6 @@ def dfs_traversal(graph, start):
         for neighbor in graph[current]:
             if neighbor not in visited:
                 stack.append(neighbor)
-                visited.append(neighbor)
+                visited.add(neighbor)
+
+    return traversal
