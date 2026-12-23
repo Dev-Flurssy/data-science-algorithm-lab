@@ -2,7 +2,7 @@ from algorithms.dfs import dfs_traversal
 from data.campus_graph import graph
 import pytest
 
-# python -m pytest tests/test_bfs.py -v
+# python -m pytest tests/test_dfs.py -v
 
 
 def test_dfs_isolated_vertex():
@@ -27,12 +27,12 @@ def test_dfs_disconnected_graph():
 
 
 def test_dfs_invalid_start():
-    with pytests.raises(ValueError):
+    with pytest.raises(ValueError):
         dfs_traversal(graph, 'E')
 
 
 
 def test_dfs_empty_graph():
     empty_graph = {}
-    with pytests.raises(ValueError):
+    with pytest.raises(ValueError):
         dfs_traversal(empty_graph, 'E')
