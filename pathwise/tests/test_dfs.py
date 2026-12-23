@@ -36,3 +36,17 @@ def test_dfs_empty_graph():
     empty_graph = {}
     with pytest.raises(ValueError):
         dfs_traversal(empty_graph, 'E')
+
+
+def test_dfs_cycle():
+    cyclic_graph = {
+        'A': {'B': 10, 'C': 20},
+        'B': {'A': 10, 'C': 30},
+        'C': {'A': 20, 'B': 30}
+    }
+
+    result = dfs_traversal(cyclic_graph, 'A')
+
+    assert len(result) == 3
+    assert set(result) == {'A', 'B', 'C'}
+
