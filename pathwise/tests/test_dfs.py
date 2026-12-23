@@ -1,15 +1,16 @@
 from algorithms.dfs import dfs_traversal
+from data.campus_graph import graph
 import pytest
 
 # python -m pytest tests/test_bfs.py -v
 
 
 def test_dfs_isolated_vertex():
-    graph = {
+    one_graph = {
         'A': {}
     }
     
-    assert dfs_traversal(graph, 'A') == ['A']
+    assert dfs_traversal(one_graph, 'A') == ['A']
 
 
 def test_dfs_disconnected_graph():
@@ -20,4 +21,9 @@ def test_dfs_disconnected_graph():
     'D': {'C': 20}
     }
 
-    assert dfs_traversal(graph, 'A') == ['A']
+    assert dfs_traversal(disconnected_graph, 'A') == ['A', 'B']
+
+def test_dfs_invalid_start():
+    with pytests.raises(ValueError):
+        dfs_traversal(graph, 'E')
+
