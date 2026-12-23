@@ -3,6 +3,36 @@ import time
 from statistics import median
 from data.graph_generator import get_graph_statistics
 
+
+def bfs_traversal(graph, start):
+    if not graph:
+        raise ValueError('Please insert a Graph')
+
+    if start not in graph:
+        raise ValueError('Starting vertex does not exist in Graph')
+
+    traversal = []
+
+    queue = deque()
+    visited = set()
+
+    queue.append(start)
+    visited.add(start)
+
+    while queue:
+        current = queue.popleft()
+        traversal.append( current)
+        
+        for neighbor in graph[current]:
+            if neighbor not in visited:
+                queue.append(neighbor)
+                visited.add(neighbor)
+                
+    return traversal
+
+
+    
+
 def bfs(graph, start, destination):
     if not graph:
         raise ValueError('Please insert a Graph')
@@ -55,33 +85,6 @@ def bfs(graph, start, destination):
     path.reverse()
     return path
 
-
-
-def bfs_traversal(graph, start):
-    if not graph:
-        raise ValueError('Please insert a Graph')
-
-    if start not in graph:
-        raise ValueError('Starting vertex does not exist in Graph')
-
-    traversal = []
-
-    queue = deque()
-    visited = set()
-
-    queue.append(start)
-    visited.add(start)
-
-    while queue:
-        current = queue.popleft()
-        traversal.append( current)
-        
-        for neighbor in graph[current]:
-            if neighbor not in visited:
-                queue.append(neighbor)
-                visited.add(neighbor)
-                
-    return traversal
 
 
 def benchmark_bfs(graph, start):
