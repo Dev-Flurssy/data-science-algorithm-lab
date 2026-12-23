@@ -29,3 +29,10 @@ def dfs_traversal(graph, start):
 
 
 def benchmark_dfs(graph, start):
+    start_time = time.perf_counter()
+    
+    traversal = dfs_traversal(graph, start)
+
+    end_time = time.perf_counter()
+
+    execution_time = end_time - start_time
