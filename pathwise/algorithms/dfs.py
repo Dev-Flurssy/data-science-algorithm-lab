@@ -36,3 +36,5 @@ def benchmark_dfs(graph, start):
     end_time = time.perf_counter()
 
     execution_time = end_time - start_time
+
+    return traversal, execution_time
