@@ -1,8 +1,12 @@
 import random
 
-def generate_graph(num_vertices):
+def generate_graph(num_vertices, average_degree=3):
     if num_vertices < 1:
         raise ValueError('Vertices must be 1 and above')
+    
+    if average_degree <= 0:
+        raise ValueError('average_degree must be greater than 0')
+    
     vertices = []
 
     for num in range(num_vertices):
@@ -26,7 +30,7 @@ def generate_graph(num_vertices):
         graph[parent][vertex] = weight
 
     if num_vertices > 1:
-        target_edges = (num_vertices * 3) // 2
+        target_edges = (num_vertices * average_degree) // 2
         max_edges = (num_vertices * (num_vertices - 1)) // 2
         target_edges = min(target_edges, max_edges)
         
