@@ -38,7 +38,7 @@ def dijkstra(graph, start, destination):
         for neighbor, weight in graph[current_vertex].items():
             new_distance = current_distance + weight
 
-            if new_distance < distances[neighbor]:
+            if new_distance <= distances[neighbor]:
                 distances[neighbor] = new_distance
                 previous[neighbor] = current_vertex
 
