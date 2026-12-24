@@ -16,3 +16,4 @@
 18. notebooks/bfs_vs_dfs
 19. reports/DFS
 20. reports/BFS_VS_DFS
+21. algorithms/dijkstra
