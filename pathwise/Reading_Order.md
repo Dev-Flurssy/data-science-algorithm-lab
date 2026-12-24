@@ -18,3 +18,4 @@
 20. reports/BFS_VS_DFS
 21. algorithms/dijkstra
 22. notebooks/dijkstra
+23. tests/test_dijkstra
