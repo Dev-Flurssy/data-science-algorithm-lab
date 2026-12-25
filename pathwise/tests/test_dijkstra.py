@@ -110,8 +110,13 @@ def test_invalid_start_vertex():
 
 
 
-def test_empty_graph():
-    graph = {}
+def test_invalid_destination():
+    graph = {
+        'A': {'B': 4, 'C': 3},
+        'B': {'A': 4, 'D': 6},
+        'C': {'A': 3, 'D': 7},
+        'D': {'B': 6, 'C': 7}
+    }
     
     with pytest.raises(ValueError):
-        dijkstra(graph, 'A', 'D') 
+        dijkstra(graph, 'A', 'Y') 
