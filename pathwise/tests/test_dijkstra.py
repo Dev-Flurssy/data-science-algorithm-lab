@@ -198,7 +198,7 @@ def test_isolated_vertex():
         'G': {}
     }
     
-    assert dijkstra(graph, 'A', 'FG') is None
+    assert dijkstra(graph, 'A', 'G') is None
 
 
 def test_decimal_weight():
