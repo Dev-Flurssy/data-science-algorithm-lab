@@ -104,9 +104,9 @@ def test_invalid_start_vertex():
         'C': {'A': 3, 'D': 7},
         'D': {'B': 6, 'C': 7}
     }
-    
+
     with pytest.raises(ValueError):
-        dijkstra(graph, 'Z', 'D') 
+        dijkstra(graph, 'Z', 'D')
 
 
 
@@ -124,7 +124,7 @@ def test_invalid_destination():
 
 
 def test_negative_edge_weight():
-   graph = {
+    graph = {
         'A': {'B': 4, 'C': -3},
         'B': {'A': 4, 'D': -6},
         'C': {'A': -3, 'D': 7},
@@ -179,12 +179,12 @@ def test_outdated_distance_entry():
     graph = {
         'A': {'B': 1.0, 'C': 3.5, 'D': 4.0},
         'B': {'A': 1.0, 'D': 1.0},
-        'C': {'A': 3.5, 'B': 1.0, 'D': 0.5},
-        'D': {'A': 4.0, 'B': 1.0, 'C': 0.5, 'E': 3.0}
+        'C': {'A': 3.5, 'D': 0.5},
+        'D': {'A': 4.0, 'B': 1.0, 'C': 0.5, 'E': 3.0},
         'E': {'D': 3.0}
     }
     
-    assert dijkstra(graph, 'A', '') ==  ['A', 'B', 'D', 'E']
+    assert dijkstra(graph, 'A', 'E') ==  ['A', 'B', 'D', 'E']
     
 
 
