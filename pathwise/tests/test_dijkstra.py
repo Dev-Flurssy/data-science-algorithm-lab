@@ -1,7 +1,7 @@
 from algorithms.dijkstra import dijkstra
 import pytest
 
-# python -m pytest tests/test_dfs.py -v
+# python -m pytest tests/test_dijkstra.py -v
 
 def test_shortest_path_between_two_verices():
     graph = {
@@ -59,7 +59,7 @@ def test_invalid_destination():
     'G': {}
     }
     with pytest.raises(ValueError):
-    dijkstra(graph, 'A', 'F')
+        dijkstra(graph, 'A', 'I')
 
 
 def test_multiple_possible_route():
