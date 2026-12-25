@@ -1,5 +1,5 @@
 import heapq
-
+import time
 
 def dijkstra(graph, start, destination):
 
@@ -63,8 +63,11 @@ def dijkstra(graph, start, destination):
 
 def benchmark_dijkstra(graph, start, destination):
     start_time = time.perf_counter()
-    path = dijkstra(start, destination)
+    
+    path = dijkstra(graph, start, destination)
+    
     end_time = time.perf_counter()
+    
     execution_time = end_time - start_time
 
     return path, execution_time
