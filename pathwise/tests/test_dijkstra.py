@@ -86,3 +86,11 @@ def test_equal_total_weight():
     }
     
     assert dijkstra(graph, 'A', 'D') ==  ['A', 'C',  'D']
+
+
+
+def test_empty_graph():
+    graph = {}
+    
+    with pytest.raises(ValueError):
+        dijkstra(graph, 'A', 'D') 
