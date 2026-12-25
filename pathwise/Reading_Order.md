@@ -19,5 +19,5 @@
 21. algorithms/dijkstra
 22. notebooks/dijkstra
 23. tests/test_dijkstra
-24. algorithms/dijkstra/generate_graph_weigh
-25. notebooks/graph_generator/benchmark_dijkstra
+24. data/graph_generato/generate_graph_weigh
+25. algorithms/dijkstra/benchmark_dijkstra
