@@ -27,4 +27,5 @@
 30. notebooks/dijkstra_vs_dfs_vs_bfs/path_utils
 31. algorithms/path_utils/calculate_path_cost
 32. algorithms/path_utils/get_path_details
-33. notebooks/dijkstra_vs_dfs_vs_bfs 
+33. notebooks/dijkstra_vs_dfs_vs_bfs
+34. reports/dijkstra
