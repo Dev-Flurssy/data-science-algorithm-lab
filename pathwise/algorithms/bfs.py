@@ -97,6 +97,19 @@ def benchmark_bfs(graph, start):
     execution_time = end_time - start_time
 
     return traversal, execution_time
+
+
+
+def benchmark_bfs_path(graph, start, destination):
+    start_time = time.perf_counter()
+
+    path = bfs(graph, start, destination)
+
+    end_time = time.perf_counter()
+
+    execution_time = end_time - start_time
+
+    return path, execution_time
     
     
 
