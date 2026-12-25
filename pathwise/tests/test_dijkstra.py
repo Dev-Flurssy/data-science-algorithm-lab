@@ -94,3 +94,24 @@ def test_empty_graph():
     
     with pytest.raises(ValueError):
         dijkstra(graph, 'A', 'D') 
+
+
+
+def test_invalid_start_vertex():
+    graph = {
+        'A': {'B': 4, 'C': 3},
+        'B': {'A': 4, 'D': 6},
+        'C': {'A': 3, 'D': 7},
+        'D': {'B': 6, 'C': 7}
+    }
+    
+    with pytest.raises(ValueError):
+        dijkstra(graph, 'Z', 'D') 
+
+
+
+def test_empty_graph():
+    graph = {}
+    
+    with pytest.raises(ValueError):
+        dijkstra(graph, 'A', 'D') 
