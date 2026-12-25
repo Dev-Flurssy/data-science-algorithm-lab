@@ -1,5 +1,4 @@
 import random
-import time
 
 def generate_graph(num_vertices, average_degree=3):
     if num_vertices < 1:
