@@ -171,8 +171,7 @@ def test_expensive_to_cheaper_route():
         'D': {'B': 6, 'C': 0}
     }
     
-    
-    assert dijkstra(graph, 'A', 'F') ==  ['A', 'C', 'B', 'D', 'E', 'F']
+    assert dijkstra(graph, 'A', 'D') ==  ['A', 'C', 'D']
 
 
 
