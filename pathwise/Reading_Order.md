@@ -20,7 +20,11 @@
 22. notebooks/dijkstra
 23. tests/test_dijkstra
 24. data/graph_generator/generate_graph_weight
-25. algorithms/dijkstra/benchmark_dijkstra
-26. algorithms/bfs/benchmark_bfs_path
-27. algorithms/path_utils
-28. 
+26. algorithms/dijkstra/benchmark_dijkstra
+27. notebooks/dijkstra_vs_dfs_vs_bfs
+28. algorithms/bfs/benchmark_bfs_path
+29. notebooks/dijkstra_vs_dfs_vs_bfs/dijkstra vs bfs
+30. notebooks/dijkstra_vs_dfs_vs_bfs/path_utils
+31. algorithms/path_utils/calculate_path_cost
+32. algorithms/path_utils/get_path_details
+33. notebooks/dijkstra_vs_dfs_vs_bfs 
