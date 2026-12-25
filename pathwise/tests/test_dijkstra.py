@@ -160,3 +160,55 @@ def test_positive_edge_weight():
     }
     
     assert dijkstra(graph, 'A', 'F') ==  ['A', 'C', 'B', 'D', 'E', 'F']
+
+
+
+def test_expensive_to_cheaper_route():
+    graph = {
+        'A': {'B': 0, 'C': 3},
+        'B': {'A': 0, 'D': 6},
+        'C': {'A': 3, 'D': 0},
+        'D': {'B': 6, 'C': 0}
+    }
+    
+    
+    assert dijkstra(graph, 'A', 'F') ==  ['A', 'C', 'B', 'D', 'E', 'F']
+
+
+
+def test_outdated_distance_entry():
+    graph = {
+        'A': {'B': 0, 'C': 3},
+        'B': {'A': 0, 'D': 6},
+        'C': {'A': 3, 'D': 0},
+        'D': {'B': 6, 'C': 0}
+    }
+    
+    assert dijkstra(graph, 'A', 'D')  == ['A', 'C', 'D']
+
+
+
+def test_isolated_vertex():
+    graph = {
+        'A': {'B': 4, 'C': 2},
+        'B': {'A': 4, 'C': 1, 'D': 5},
+        'C': {'A': 2, 'B': 1, 'D': 8, 'E': 10},
+        'D': {'B': 5, 'C': 8, 'E': 2, 'F': 6},
+        'E': {'C': 10, 'D': 2, 'F': 3},
+        'F': {'D': 6, 'E': 3},
+        'G': {}
+    }
+    
+    assert dijkstra(graph, 'A', 'FG') is None
+
+
+def test_decimal_weight():
+    graph = {
+        'A': {'B': 1.5, 'C': 2.0},
+        'B': {'A': 1.5, 'D': 2.5},
+        'C': {'A': 2.0, 'D': 1.0},
+        'D': {'B': 2.5, 'C': 1.0}
+    }
+    
+    assert dijkstra(graph, 'A', 'F') ==  ['A', 'C', 'B', 'D', 'E', 'F']
+
