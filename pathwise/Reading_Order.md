@@ -21,3 +21,4 @@
 23. tests/test_dijkstra
 24. data/graph_generator/generate_graph_weight
 25. algorithms/dijkstra/benchmark_dijkstra
+26. algorithms/bfs/benchmark_bfs_path
