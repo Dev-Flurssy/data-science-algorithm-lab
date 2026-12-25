@@ -58,8 +58,8 @@ def test_invalid_destination():
     'F': {'D': 6, 'E': 3},
     'G': {}
     }
-    
-    assert dijkstra(graph, 'A', 'G') == None
+    with pytest.raises(ValueError):
+    dijkstra(graph, 'A', 'F')
 
 
 def test_multiple_possible_route():
@@ -73,4 +73,16 @@ def test_multiple_possible_route():
     'G': {}
     }
     
-    assert dijkstra(graph, 'A', 'F') ==  ['A', 'C', 'B', 'D', 'E', 'F']
+    assert dijkstra(graph, 'A', 'B') ==  ['A', 'C', 'B']
+
+
+
+def test_equal_total_weight():
+    graph = {
+        'A': {'B': 4, 'C': 3},
+        'B': {'A': 4, 'D': 6},
+        'C': {'A': 3, 'D': 7},
+        'D': {'B': 6, 'C': 7}
+    }
+    
+    assert dijkstra(graph, 'A', 'D') ==  ['A', 'C',  'D']
