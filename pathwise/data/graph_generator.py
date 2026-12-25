@@ -122,10 +122,3 @@ def get_graph_statistics(graph):
 
 
 
-def benchmark_dijkstra(graph, start, destination):
-    start_time = time.perf_counter()
-    path = dijkstra(start, destination)
-    end_time = time.perf_counter()
-    execution_time = end_time - start_time
-
-    return path, execution_time
