@@ -1,4 +1,5 @@
 import random
+import time
 
 def generate_graph(num_vertices, average_degree=3):
     if num_vertices < 1:
@@ -118,3 +119,13 @@ def get_graph_statistics(graph):
     average_degree = adjacencies / vertices
 
     return vertices, adjacencies, unique_edges, average_degree
+
+
+
+def benchmark_dijkstra(graph, start, destination):
+    start_time = time.perf_counter()
+    path = dijkstra(start, destination)
+    end_time = time.perf_counter()
+    execution_time = end_time - start_time
+
+    return path, execution_time
