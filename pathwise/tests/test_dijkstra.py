@@ -177,13 +177,15 @@ def test_expensive_to_cheaper_route():
 
 def test_outdated_distance_entry():
     graph = {
-        'A': {'B': 1.5, 'C': 2.0},
-        'B': {'A': 1.5, 'D': 2.5},
-        'C': {'A': 2.0, 'D': 1.0},
-        'D': { 'B': 2.5, 'C': 1.0}
+        'A': {'B': 1.0, 'C': 3.5, 'D': 4.0},
+        'B': {'A': 1.0, 'D': 1.0},
+        'C': {'A': 3.5, 'B': 1.0, 'D': 0.5},
+        'D': {'A': 4.0, 'B': 1.0, 'C': 0.5, 'E': 3.0}
+        'E': {'D': 3.0}
     }
     
-    assert dijkstra(graph, 'A', 'D')  == ['A', 'C', 'D']
+    assert dijkstra(graph, 'A', '') ==  ['A', 'B', 'D', 'E']
+    
 
 
 
@@ -206,8 +208,7 @@ def test_decimal_weight():
         'A': {'B': 1.5, 'C': 2.0},
         'B': {'A': 1.5, 'D': 2.5},
         'C': {'A': 2.0, 'D': 1.0},
-        'D': {'B': 2.5, 'C': 1.0}
+        'D': { 'B': 2.5, 'C': 1.0}
     }
     
-    assert dijkstra(graph, 'A', 'D') ==  ['A', 'C', 'D']
-
+    assert dijkstra(graph, 'A', 'D')  == ['A', 'C', 'D']
