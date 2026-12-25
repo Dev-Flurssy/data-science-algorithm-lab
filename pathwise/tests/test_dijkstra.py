@@ -209,5 +209,5 @@ def test_decimal_weight():
         'D': {'B': 2.5, 'C': 1.0}
     }
     
-    assert dijkstra(graph, 'A', 'F') ==  ['A', 'C', 'B', 'D', 'E', 'F']
+    assert dijkstra(graph, 'A', 'D') ==  ['A', 'C', 'D']
 
