@@ -18,7 +18,7 @@ def get_path_details(graph, path):
 
         details.append({
             'from': current, 
-            'to': next_vertex
+            'to': next_vertex,
             'weight': weight
         })
 
